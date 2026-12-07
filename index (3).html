@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Tech | Autonomous Digital Systems by Aurelius Marcus</title>
+<meta name="claude:search" content="Ultra Tech is a blue and yellow web app where members sign up, log in and run four utility bots: a lead scorer, an operations router, a telemetry logger and a text cleaner. It has a member hub with history and an owner control panel. Everything runs in the visitor's browser. Also known as a bot dashboard or utility tools hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#030a18;--navy:#061329;--card:#0b1e3d;--card2:#0f2852;--input:#050f21;--blue:#3b82f6;--yellow:#facc15;--bright:#fde047;--amber:#eab308;--text:#f8fafc;--slate:#cbd5e1;--muted:#94a3b8;--line:rgba(59,130,246,.25);--yline:rgba(250,204,21,.42);--ok:#22c55e;--bad:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 15% 8%,rgba(29,78,216,.34),transparent 42%),radial-gradient(circle at 85% 14%,rgba(250,204,21,.14),transparent 36%),linear-gradient(180deg,var(--navy),var(--abyss));background-attachment:fixed;color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:var(--yellow)}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 5%}
+.bar{background:linear-gradient(90deg,var(--amber),var(--bright),var(--amber));color:var(--abyss);font-weight:800;font-size:.85rem;text-align:center;padding:.55rem 1rem}
+.maint{background:rgba(239,68,68,.16);border-bottom:1px solid rgba(239,68,68,.5);color:#fecaca;text-align:center;padding:.7rem 1rem;font-size:.9rem;font-weight:600}
+.hidden{display:none!important}
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 5%;background:rgba(3,10,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--yline)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--text)}
+.badge{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--yellow),var(--amber));color:var(--abyss);font-weight:900;font-size:1.1rem;display:grid;place-items:center}
+.brand b{font-size:1.3rem;letter-spacing:.14em;font-weight:900}.brand b span{color:var(--yellow)}
+.links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.links a{color:var(--slate);text-decoration:none;font-weight:600;font-size:.95rem}.links a:hover{color:var(--yellow)}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:.7rem 1.2rem;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-block;color:var(--text)}
+.btn.y{background:linear-gradient(135deg,var(--bright),var(--yellow));color:var(--abyss);box-shadow:0 0 28px rgba(250,204,21,.22)}
+.btn.b{background:var(--card);border-color:var(--blue)}
+.btn.o{background:transparent;border-color:var(--yline);color:var(--yellow)}
+.btn.sm{padding:.4rem .8rem;font-size:.85rem}
+.btn:hover{filter:brightness(1.1)}
+.hero{text-align:center;padding:4.5rem 0 3.5rem}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;font-weight:900}.hero h1 span{color:var(--yellow)}
+.hero p.lead{max-width:680px;margin:1.2rem auto;color:var(--slate);font-size:1.15rem}
+.by{color:var(--yellow);font-weight:800;margin-bottom:1.6rem}
+.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:2.5rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.stat b{display:block;font-size:1.8rem;color:var(--yellow)}.stat small{color:var(--muted)}
+section.sec{padding:3rem 0;border-top:1px solid var(--line)}
+section.sec h2{font-size:1.9rem;font-weight:800;margin-bottom:.4rem}section.sec h2 span{color:var(--yellow)}
+.sub{color:var(--muted);margin-bottom:1.6rem;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;box-shadow:0 18px 40px rgba(2,8,20,.65)}
+.card h3{font-size:1.1rem;margin-bottom:.3rem;color:var(--bright)}.card p{color:var(--slate);font-size:.95rem}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--yline);color:var(--yellow);border-radius:99px;padding:.1rem .6rem;margin-bottom:.6rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.8rem 0 .3rem;font-weight:600}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow);outline:none}
+.panel{background:var(--card);border:1px solid var(--yline);border-radius:14px;padding:1.4rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.out{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-top:.8rem;min-height:60px;white-space:pre-wrap;font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--bright)}
+.log{list-style:none;max-height:280px;overflow:auto;margin-top:.6rem}
+.log li{border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.85rem;color:var(--slate)}.log li b{color:var(--yellow)}
+.gate{text-align:center;padding:2rem 1rem;color:var(--slate)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.9rem;flex-wrap:wrap}
+dialog{border:1px solid var(--yline);background:var(--card);color:var(--text);border-radius:16px;padding:1.5rem;width:min(440px,92vw);margin:auto}
+dialog::backdrop{background:rgba(3,10,24,.8)}
+dialog h3{font-size:1.3rem;margin-bottom:.6rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:.6rem}
+.msg{margin-top:.8rem;font-size:.9rem;min-height:1.2em}.msg.bad{color:#fca5a5}.msg.ok{color:#86efac}
+ol.steps{padding-left:1.2rem;color:var(--slate);font-size:.95rem}ol.steps li{margin:.5rem 0}
+footer{border-top:1px solid var(--yline);padding:2rem 0;color:var(--muted);font-size:.9rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar">ARCHITECTED BY AURELIUS MARCUS &middot; BLUE &amp; YELLOW PUBLIC INTELLIGENCE PLATFORM</div>
+<div class="maint hidden" id="maintBar">Maintenance mode is on. Bot dispatch is paused until the owner turns it off.</div>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="badge">UT</span><b>ULTRA<span>TECH</span></b></a>
+  <nav class="links" aria-label="Sections"><a href="#bots">Utility Bots</a><a href="#creator">Creator</a><a href="#hub">Member &amp; Bot Hub</a><a href="#owner">Owner Controls</a></nav>
+  <div class="actions">
+    <button class="btn y" id="navAuthBtn" type="button">Member Login</button>
+    <button class="btn o" id="navOwnerBtn" type="button">&#128081; Owner Access</button>
+    <button class="btn b" id="openGuideBtn" type="button">GitHub Pages Guide</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Autonomous digital systems, <span>one dashboard</span></h1>
+    <p class="lead">A blue-and-yellow platform where members sign up, log in and dispatch structured instructions to utility bots that score leads, route operations, log telemetry and clean text.</p>
+    <p class="by">Architect &amp; Creator: Aurelius Marcus</p>
+    <div class="cta">
+      <button class="btn y" id="heroSignupBtn" type="button">Sign Up &amp; Launch Bots</button>
+      <button class="btn b" id="heroDemoBtn" type="button">Instant Demo Member</button>
+      <a class="btn o" href="#owner" id="heroOwnerLink">Open Owner Control Center</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statMembers">0</b><small>Members</small></div>
+      <div class="stat"><b id="statDispatches">0</b><small>Bot dispatches</small></div>
+      <div class="stat"><b>4</b><small>Utility bots</small></div>
+      <div class="stat"><b id="statStatus">Online</b><small>Status</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="bots">
+    <h2>Utility <span>Bots</span></h2>
+    <p class="sub">Four bots you can run from the Member Hub. Each takes a structured instruction and returns a result.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">Bot 1</span><h3>Lead Scorer</h3><p>Rates a lead from 0 to 100 using budget, company size and urgency.</p></div>
+      <div class="card"><span class="tag">Bot 2</span><h3>Operations Router</h3><p>Reads a task and sends it to the right queue: billing, support, sales or engineering.</p></div>
+      <div class="card"><span class="tag">Bot 3</span><h3>Telemetry Logger</h3><p>Records an event with a level and timestamp so you can review it later.</p></div>
+      <div class="card"><span class="tag">Bot 4</span><h3>Text Cleaner</h3><p>Trims spaces, removes duplicate lines and sorts a pasted list.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="creator">
+    <h2>The <span>Creator</span></h2>
+    <p class="sub">Ultra Tech is designed and built by Aurelius Marcus, an independent developer building practical tools and automation.</p>
+  </section>
+
+  <section class="sec" id="hub">
+    <h2>Member &amp; <span>Bot Hub</span></h2>
+    <p class="sub" id="hubWho">Log in or start a demo to dispatch bots.</p>
+    <div class="panel gate" id="hubGate">
+      <p>You need to be logged in to use the bots.</p>
+      <div class="cta" style="margin-top:1rem"><button class="btn y" id="gateLoginBtn" type="button">Log in or sign up</button><button class="btn b" id="gateDemoBtn" type="button">Instant demo</button></div>
+    </div>
+    <div class="two hidden" id="hubMain">
+      <div class="panel">
+        <form id="dispatchForm" novalidate>
+          <label for="botSel">Choose a bot</label>
+          <select id="botSel"><option value="lead">Lead Scorer</option><option value="route">Operations Router</option><option value="telemetry">Telemetry Logger</option><option value="clean">Text Cleaner</option></select>
+          <div id="botFields"></div>
+          <div style="margin-top:1rem"><button class="btn y" type="submit">Dispatch bot</button></div>
+        </form>
+        <div class="out" id="botOut" aria-live="polite">Result appears here.</div>
+      </div>
+      <div class="panel">
+        <div class="row" style="border:0;padding-top:0"><b>Your dispatch history</b><button class="btn o sm" id="clearMineBtn" type="button">Clear mine</button></div>
+        <ul class="log" id="myLog"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="owner">
+    <h2>Owner <span>Controls</span></h2>
+    <p class="sub">Only the owner can open this. Set a passcode the first time you use Owner Access.</p>
+    <div class="panel gate" id="ownerGate">
+      <p>Owner controls are locked.</p>
+      <div class="cta" style="margin-top:1rem"><button class="btn o" id="ownerGateBtn" type="button">&#128081; Owner Access</button></div>
+    </div>
+    <div class="hidden" id="ownerMain">
+      <div class="two">
+        <div class="panel">
+          <div class="row" style="border:0;padding-top:0"><b>System</b><button class="btn b sm" id="logoutOwnerBtn" type="button">Lock owner</button></div>
+          <div class="row"><span>Maintenance mode</span><button class="btn o sm" id="maintBtn" type="button">Turn on</button></div>
+          <div class="row"><span>Export all data</span><button class="btn b sm" id="exportBtn" type="button">Show JSON</button></div>
+          <div class="row"><span>Clear all logs</span><button class="btn o sm" id="clearAllBtn" type="button">Clear</button></div>
+          <div class="row"><span>Change owner passcode</span><button class="btn b sm" id="changePassBtn" type="button">Change</button></div>
+          <div class="out" id="exportOut" style="display:none"></div>
+        </div>
+        <div class="panel">
+          <b>Members</b>
+          <ul class="log" id="memberList"></ul>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:1.2rem"><b>All activity</b><ul class="log" id="allLog"></ul></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">&copy; 2026 Ultra Tech &middot; Architected by Aurelius Marcus &middot; Data on this page is saved in your own browser only.</div></footer>
+
+<dialog id="authDlg">
+  <h3>Member access</h3>
+  <div class="tabs"><button class="btn y sm" id="tabLogin" type="button">Log in</button><button class="btn b sm" id="tabSignup" type="button">Sign up</button></div>
+  <form id="authForm" novalidate>
+    <div id="nameWrap" class="hidden"><label for="aName">Name</label><input id="aName" autocomplete="name"></div>
+    <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+    <label for="aPass">Password (6+ characters)</label><input id="aPass" type="password" autocomplete="current-password">
+    <div class="msg" id="authMsg" aria-live="polite"></div>
+    <div class="cta" style="justify-content:flex-start;margin-top:.8rem"><button class="btn y" type="submit" id="authSubmit">Log in</button><button class="btn o" type="button" data-close="authDlg">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="ownerDlg">
+  <h3 id="ownerTitle">Owner access</h3>
+  <form id="ownerForm" novalidate>
+    <label for="oPass" id="oLabel">Owner passcode</label><input id="oPass" type="password" autocomplete="off">
+    <div class="msg" id="ownerMsg" aria-live="polite"></div>
+    <div class="cta" style="justify-content:flex-start;margin-top:.8rem"><button class="btn y" type="submit">Continue</button><button class="btn o" type="button" data-close="ownerDlg">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="guideDlg">
+  <h3>GitHub Pages guide</h3>
+  <ol class="steps">
+    <li>Save this page as a file named exactly <code>index.html</code> (all lowercase).</li>
+    <li>Upload it to the top level of your repository, not inside a folder.</li>
+    <li>Open Settings, then Pages. Choose "Deploy from a branch", branch <code>main</code>, folder <code>/ (root)</code>.</li>
+    <li>Wait a minute or two, then open <code>https://YOUR-USERNAME.github.io/REPOSITORY-NAME/</code>.</li>
+  </ol>
+  <div class="cta" style="justify-content:flex-start;margin-top:1rem"><button class="btn y" type="button" data-close="guideDlg">Got it</button></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var KEY="ut_db_v1", SKEY="ut_session_v1", OKEY="ut_owner_v1";
+var mem=null;
+function load(){
+  try{var r=localStorage.getItem(KEY); if(r){return JSON.parse(r);}}catch(e){}
+  return mem||{users:[],logs:[],maintenance:false,ownerHash:null};
+}
+function save(){ mem=db; try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){} }
+var db=load();
+function getSess(){try{return sessionStorage.getItem(SKEY);}catch(e){return null;}}
+function setSess(v){try{ if(v){sessionStorage.setItem(SKEY,v);}else{sessionStorage.removeItem(SKEY);} }catch(e){}}
+function ownerOn(){try{return sessionStorage.getItem(OKEY)==="1";}catch(e){return false;}}
+function setOwner(v){try{ if(v){sessionStorage.setItem(OKEY,"1");}else{sessionStorage.removeItem(OKEY);} }catch(e){}}
+
+var $=function(id){return document.getElementById(id);};
+function hash(s){
+  var enc=new TextEncoder().encode("ut-salt:"+s);
+  if(window.crypto&&crypto.subtle){
+    return crypto.subtle.digest("SHA-256",enc).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});
+  }
+  var h=5381; for(var i=0;i<enc.length;i++){h=((h<<5)+h+enc[i])>>>0;} return Promise.resolve("f"+h);
+}
+function me(){var e=getSess(); return db.users.find(function(u){return u.email===e;})||null;}
+function now(){return new Date().toLocaleString();}
+function addLog(user,bot,input,result){
+  db.logs.unshift({t:now(),user:user,bot:bot,input:String(input).slice(0,200),result:String(result).slice(0,400)});
+  if(db.logs.length>300){db.logs.length=300;}
+  save();
+}
+function li(parent,html){var l=document.createElement("li"); html.forEach(function(p){ if(p.b){var b=document.createElement("b"); b.textContent=p.b; l.appendChild(b);} else {l.appendChild(document.createTextNode(p.t));} }); parent.appendChild(l);}
+
+/* ---------- bots ---------- */
+var BOTS={
+  lead:{fields:[["name","Lead name","text"],["budget","Monthly budget (USD)","number"],["size","Company size (people)","number"],["urgency","Urgency","select:Low,Medium,High"]],
+    run:function(v){
+      var b=Math.max(0,+v.budget||0), s=Math.max(0,+v.size||0), u={Low:5,Medium:15,High:30}[v.urgency]||5;
+      var score=Math.min(100,Math.round(Math.min(b/50,40)+Math.min(s/5,30)+u));
+      var tier=score>=70?"Hot":score>=40?"Warm":"Cold";
+      return "Lead: "+(v.name||"Unnamed")+"\nScore: "+score+"/100\nTier: "+tier+"\nNext step: "+(tier==="Hot"?"Call today":tier==="Warm"?"Send a proposal this week":"Add to the newsletter");
+    }},
+  route:{fields:[["task","Task description","textarea"],["priority","Priority","select:Normal,Urgent"]],
+    run:function(v){
+      var t=(v.task||"").toLowerCase(), q="Support";
+      if(/invoice|payment|refund|billing|charge/.test(t)){q="Billing";}
+      else if(/bug|error|crash|deploy|server|api|code/.test(t)){q="Engineering";}
+      else if(/quote|price|demo|buy|trial|partnership/.test(t)){q="Sales";}
+      return "Routed to: "+q+" queue\nPriority: "+v.priority+"\nSLA: "+(v.priority==="Urgent"?"1 hour":"1 business day");
+    }},
+  telemetry:{fields:[["event","Event message","text"],["level","Level","select:info,warn,error"]],
+    run:function(v){return "Logged ["+v.level.toUpperCase()+"] at "+new Date().toISOString()+"\n"+(v.event||"(empty event)");}},
+  clean:{fields:[["text","Paste lines to clean","textarea"]],
+    run:function(v){
+      var seen={}, out=[];
+      (v.text||"").split(/\r?\n/).map(function(x){return x.replace(/\s+/g," ").trim();}).forEach(function(x){ if(x&&!seen[x.toLowerCase()]){seen[x.toLowerCase()]=1; out.push(x);} });
+      out.sort(function(a,b){return a.localeCompare(b);});
+      return out.length+" unique lines:\n"+out.join("\n");
+    }}
+};
+function drawFields(){
+  var wrap=$("botFields"); wrap.textContent="";
+  BOTS[$("botSel").value].fields.forEach(function(f){
+    var lab=document.createElement("label"); lab.setAttribute("for","f_"+f[0]); lab.textContent=f[1]; wrap.appendChild(lab);
+    var el;
+    if(f[2]==="textarea"){el=document.createElement("textarea");}
+    else if(f[2].indexOf("select:")===0){el=document.createElement("select"); f[2].slice(7).split(",").forEach(function(o){var op=document.createElement("option"); op.value=o; op.textContent=o; el.appendChild(op);});}
+    else{el=document.createElement("input"); el.type=f[2];}
+    el.id="f_"+f[0]; wrap.appendChild(el);
+  });
+}
+function dispatch(e){
+  e.preventDefault();
+  var u=me(); if(!u){openAuth("login");return;}
+  if(db.maintenance){$("botOut").textContent="Maintenance mode is on. Try again later.";return;}
+  var key=$("botSel").value, bot=BOTS[key], v={}, first="";
+  bot.fields.forEach(function(f){v[f[0]]=$("f_"+f[0]).value; if(!first){first=v[f[0]];}});
+  var res=bot.run(v); $("botOut").textContent=res;
+  addLog(u.email,key,first,res); render();
+}
+
+/* ---------- render ---------- */
+function render(){
+  var u=me();
+  $("statMembers").textContent=db.users.length;
+  $("statDispatches").textContent=db.logs.length;
+  $("statStatus").textContent=db.maintenance?"Paused":"Online";
+  $("maintBar").classList.toggle("hidden",!db.maintenance);
+  $("navAuthBtn").textContent=u?"Log out ("+u.name.split(" ")[0]+")":"Member Login";
+  $("hubGate").classList.toggle("hidden",!!u);
+  $("hubMain").classList.toggle("hidden",!u);
+  $("hubWho").textContent=u?"Signed in as "+u.name+(u.demo?" (demo)":"")+".":"Log in or start a demo to dispatch bots.";
+  var my=$("myLog"); my.textContent="";
+  if(u){var mine=db.logs.filter(function(l){return l.user===u.email;}).slice(0,30);
+    if(!mine.length){li(my,[{t:"No dispatches yet."}]);}
+    mine.forEach(function(l){li(my,[{b:l.bot},{t:" · "+l.t+" · "+l.input}]);});}
+  var on=ownerOn();
+  $("ownerGate").classList.toggle("hidden",on);
+  $("ownerMain").classList.toggle("hidden",!on);
+  $("navOwnerBtn").textContent=on?"👑 Owner (unlocked)":"👑 Owner Access";
+  $("maintBtn").textContent=db.maintenance?"Turn off":"Turn on";
+  if(on){
+    var ml=$("memberList"); ml.textContent="";
+    if(!db.users.length){li(ml,[{t:"No members yet."}]);}
+    db.users.forEach(function(m){
+      var l=document.createElement("li"); l.className="row";
+      var s=document.createElement("span"); s.textContent=m.name+" · "+m.email+(m.demo?" (demo)":""); l.appendChild(s);
+      var b=document.createElement("button"); b.className="btn o sm"; b.type="button"; b.textContent="Remove";
+      b.addEventListener("click",function(){db.users=db.users.filter(function(x){return x.email!==m.email;}); if(getSess()===m.email){setSess(null);} save(); render();});
+      l.appendChild(b); ml.appendChild(l);
+    });
+    var al=$("allLog"); al.textContent="";
+    if(!db.logs.length){li(al,[{t:"No activity yet."}]);}
+    db.logs.slice(0,60).forEach(function(l){li(al,[{b:l.bot},{t:" · "+l.user+" · "+l.t+" · "+l.input}]);});
+  }
+}
+
+/* ---------- dialogs ---------- */
+function openD(id){var d=$(id); if(d.showModal){d.showModal();}else{d.setAttribute("open","");}}
+function closeD(id){var d=$(id); if(d.close){d.close();}else{d.removeAttribute("open");}}
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){closeD(b.getAttribute("data-close"));});});
+
+var mode="login";
+function setMode(m){
+  mode=m;
+  $("nameWrap").classList.toggle("hidden",m!=="signup");
+  $("authSubmit").textContent=m==="signup"?"Create account":"Log in";
+  $("tabLogin").className="btn sm "+(m==="login"?"y":"b");
+  $("tabSignup").className="btn sm "+(m==="signup"?"y":"b");
+  $("authMsg").textContent=""; $("authMsg").className="msg";
+  $("aPass").setAttribute("autocomplete",m==="signup"?"new-password":"current-password");
+}
+function openAuth(m){setMode(m); openD("authDlg");}
+function authMsg(t,ok){$("authMsg").textContent=t; $("authMsg").className="msg "+(ok?"ok":"bad");}
+function doAuth(e){
+  e.preventDefault();
+  var email=$("aEmail").value.trim().toLowerCase(), pass=$("aPass").value, name=$("aName").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){return authMsg("Enter a valid email address.");}
+  if(pass.length<6){return authMsg("Password needs at least 6 characters.");}
+  hash(pass).then(function(h){
+    var ex=db.users.find(function(u){return u.email===email;});
+    if(mode==="signup"){
+      if(ex){return authMsg("That email already has an account. Log in instead.");}
+      if(!name){return authMsg("Enter your name.");}
+      db.users.push({name:name,email:email,pass:h,created:now(),demo:false}); save(); setSess(email);
+    }else{
+      if(!ex||ex.pass!==h){return authMsg("Email or password is wrong.");}
+      setSess(email);
+    }
+    $("authForm").reset(); closeD("authDlg"); render();
+    location.hash="#hub";
+  });
+}
+function demo(){
+  var email="demo"+Math.floor(Math.random()*9000+1000)+"@demo.local";
+  db.users.push({name:"Demo Member",email:email,pass:"-",created:now(),demo:true}); save(); setSess(email); render(); location.hash="#hub";
+}
+function authBtn(){ if(me()){setSess(null); render();} else {openAuth("login");} }
+
+/* owner */
+var ownerMode="enter";
+function openOwner(mode2){
+  ownerMode=mode2||(db.ownerHash?"enter":"create");
+  $("ownerTitle").textContent=ownerMode==="create"?"Create owner passcode":ownerMode==="change"?"Change owner passcode":"Owner access";
+  $("oLabel").textContent=ownerMode==="enter"?"Owner passcode":"New passcode (6+ characters)";
+  $("oPass").value=""; $("ownerMsg").textContent=""; $("ownerMsg").className="msg";
+  openD("ownerDlg");
+}
+function doOwner(e){
+  e.preventDefault();
+  var p=$("oPass").value, m=$("ownerMsg");
+  if(p.length<6){m.textContent="Passcode needs at least 6 characters."; m.className="msg bad"; return;}
+  hash("owner:"+p).then(function(h){
+    if(ownerMode==="enter"){ if(h!==db.ownerHash){m.textContent="Wrong passcode."; m.className="msg bad"; return;} }
+    else{db.ownerHash=h; save();}
+    setOwner(true); closeD("ownerDlg"); render(); location.hash="#owner";
+  });
+}
+
+/* wiring */
+$("botSel").addEventListener("change",drawFields);
+$("dispatchForm").addEventListener("submit",dispatch);
+$("authForm").addEventListener("submit",doAuth);
+$("ownerForm").addEventListener("submit",doOwner);
+$("tabLogin").addEventListener("click",function(){setMode("login");});
+$("tabSignup").addEventListener("click",function(){setMode("signup");});
+$("navAuthBtn").addEventListener("click",authBtn);
+$("heroSignupBtn").addEventListener("click",function(){openAuth("signup");});
+$("gateLoginBtn").addEventListener("click",function(){openAuth("login");});
+$("heroDemoBtn").addEventListener("click",demo);
+$("gateDemoBtn").addEventListener("click",demo);
+$("navOwnerBtn").addEventListener("click",function(){ if(ownerOn()){location.hash="#owner";} else {openOwner();} });
+$("ownerGateBtn").addEventListener("click",function(){openOwner();});
+$("heroOwnerLink").addEventListener("click",function(e){ if(!ownerOn()){e.preventDefault(); openOwner();} });
+$("openGuideBtn").addEventListener("click",function(){openD("guideDlg");});
+$("logoutOwnerBtn").addEventListener("click",function(){setOwner(false); render();});
+$("maintBtn").addEventListener("click",function(){db.maintenance=!db.maintenance; save(); render();});
+$("clearAllBtn").addEventListener("click",function(){db.logs=[]; save(); render();});
+$("clearMineBtn").addEventListener("click",function(){var u=me(); if(u){db.logs=db.logs.filter(function(l){return l.user!==u.email;}); save(); render();}});
+$("changePassBtn").addEventListener("click",function(){openOwner("change");});
+$("exportBtn").addEventListener("click",function(){
+  var o=$("exportOut"); var safe={users:db.users.map(function(u){return {name:u.name,email:u.email,created:u.created,demo:u.demo};}),logs:db.logs,maintenance:db.maintenance};
+  o.style.display="block"; o.textContent=JSON.stringify(safe,null,2);
+});
+drawFields(); render();
+})();
+</script>
+</body>
+</html>
