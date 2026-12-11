@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#030a18">
+<title>Ultra Tech | Autonomous Digital Systems by Aurelius Marcus</title>
+<meta name="claude:search" content="Ultra Tech is a blue and yellow mobile-friendly web app with twelve utility tools (password generator, JSON formatter, hash, Base64, lead scorer, uptime checker, Telegram alerts and more), member accounts, activity history and an owner control panel. Works in local demo mode or with a Supabase cloud backend. Also known as a bot dashboard or utility tools hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#030a18;--navy:#061329;--card:#0b1e3d;--card2:#112a55;--input:#050f21;--blue:#3b82f6;--yellow:#facc15;--bright:#fde047;--amber:#eab308;--text:#f8fafc;--slate:#cbd5e1;--muted:#94a3b8;--line:rgba(96,140,255,.22);--yline:rgba(250,204,21,.4);--ok:#22c55e;--bad:#ef4444;--nav:68px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 12% 0%,rgba(37,99,235,.38),transparent 45%),radial-gradient(circle at 92% 10%,rgba(250,204,21,.13),transparent 38%),linear-gradient(180deg,var(--navy),var(--abyss));background-attachment:fixed;color:var(--text);min-height:100vh;line-height:1.55;overflow-x:hidden;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 24px)}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:var(--yellow)}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+.hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.maint{background:rgba(239,68,68,.16);border-bottom:1px solid rgba(239,68,68,.5);color:#fecaca;text-align:center;padding:.6rem 1rem;font-size:.88rem;font-weight:600}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 18px;background:rgba(3,10,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none}
+.badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--bright),var(--amber));color:var(--abyss);font-weight:900;display:grid;place-items:center;box-shadow:0 0 22px rgba(250,204,21,.3)}
+.brand b{font-size:1.1rem;letter-spacing:.14em;font-weight:900}.brand b span{color:var(--yellow)}
+.chip{font:inherit;font-weight:700;font-size:.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.45rem .9rem;cursor:pointer;display:flex;align-items:center;gap:.45rem;max-width:48vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}.chip i.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:.8rem 1.2rem;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;color:var(--text);min-height:46px}
+.btn.y{background:linear-gradient(135deg,var(--bright),var(--yellow));color:var(--abyss);box-shadow:0 8px 28px rgba(250,204,21,.22)}
+.btn.b{background:var(--card2);border-color:rgba(96,140,255,.45)}
+.btn.o{background:transparent;border-color:var(--yline);color:var(--yellow)}
+.btn.sm{padding:.4rem .85rem;font-size:.85rem;min-height:36px;border-radius:10px}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+.view{display:none;padding:22px 0 10px;animation:in .25s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1.hero{font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;font-weight:900;letter-spacing:-.02em}
+h1.hero span{background:linear-gradient(90deg,var(--bright),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--slate);font-size:1.05rem;margin:.9rem 0 1.2rem;max-width:56ch}
+.cta{display:flex;gap:.6rem;flex-wrap:wrap}
+h2.t{font-size:1.5rem;font-weight:800;margin-bottom:.2rem}h2.t span{color:var(--yellow)}
+.sub{color:var(--muted);margin-bottom:1.1rem;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.6rem 0}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:.9rem}
+.stat b{display:block;font-size:1.6rem;color:var(--yellow);line-height:1.1}.stat small{color:var(--muted);font-size:.78rem}
+.card{background:linear-gradient(160deg,rgba(17,42,85,.85),rgba(11,30,61,.9));border:1px solid var(--line);border-radius:18px;padding:1.1rem;box-shadow:0 14px 34px rgba(2,8,20,.5)}
+.card h3{font-size:1rem;color:var(--bright);margin-bottom:.2rem}.card p{color:var(--slate);font-size:.9rem}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:700px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tool{text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+.tool .ic{font-size:1.7rem;display:block;margin-bottom:.4rem}
+.tool .tg{display:inline-block;font-size:.68rem;border:1px solid var(--yline);color:var(--yellow);border-radius:99px;padding:0 .5rem;margin-top:.5rem}
+.tool:active{transform:scale(.98)}
+.secH{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:1.6rem 0 .7rem}
+.secH b{font-size:1.05rem}
+.feat{display:grid;gap:.7rem;margin-top:.5rem}
+@media(min-width:700px){.feat{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--card);border:1px solid var(--yline);border-radius:18px;padding:1.2rem}
+.gate{text-align:center;padding:1.8rem 1rem;color:var(--slate)}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.9rem 0 .3rem;font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow);outline:none}
+.out{background:var(--input);border:1px solid var(--line);border-radius:12px;padding:.9rem;margin-top:.9rem;min-height:64px;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--bright)}
+.log{list-style:none;margin-top:.4rem}
+.log li{border-bottom:1px solid var(--line);padding:.7rem 0;font-size:.88rem;color:var(--slate)}
+.log li:last-child{border:0}
+.log .h{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.log b{color:var(--yellow)}
+.log .m{color:var(--muted);font-size:.78rem;margin-top:.15rem;word-break:break-word}
+.st{font-size:.7rem;border-radius:99px;padding:.05rem .55rem;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st.done{color:#86efac;border-color:rgba(34,197,94,.5)}.st.pending{color:var(--bright);border-color:var(--yline)}.st.failed{color:#fca5a5;border-color:rgba(239,68,68,.5)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);padding:.65rem 0;font-size:.9rem;flex-wrap:wrap}
+.two{display:grid;gap:1rem}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog{border:1px solid var(--yline);background:var(--card);color:var(--text);border-radius:20px;padding:1.3rem;width:min(460px,94vw);margin:auto;max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(3,10,24,.82)}
+dialog h3{font-size:1.25rem;margin-bottom:.4rem}
+.sheetH{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.x{font:inherit;font-size:1.4rem;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:.2rem .4rem}
+.tabs{display:flex;gap:.5rem;margin:.6rem 0}
+.msg{margin-top:.8rem;font-size:.9rem;min-height:1.2em}.msg.bad{color:#fca5a5}.msg.ok{color:#86efac}
+ol.steps{padding-left:1.2rem;color:var(--slate);font-size:.95rem}ol.steps li{margin:.5rem 0}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:var(--card2);border:1px solid var(--yline);color:var(--text);padding:.7rem 1.1rem;border-radius:12px;max-width:92vw;z-index:99;font-size:.9rem}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;background:rgba(3,10,24,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--yline);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{font:inherit;flex:1;max-width:160px;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:.4rem 0;cursor:pointer;font-size:.72rem;font-weight:700;border-radius:12px;min-height:54px}
+.nav button span{font-size:1.35rem;line-height:1}
+.nav button.on{color:var(--yellow);background:rgba(250,204,21,.09)}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:1.5rem 0 .5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="maint hidden" id="maintBar">Maintenance mode is on. Worker tools are paused until the owner turns it off.</div>
+<header class="top">
+  <a class="brand" href="#" id="brandLink"><span class="badge">UT</span><b>ULTRA<span>TECH</span></b></a>
+  <button class="chip" id="acctBtn" type="button"><i id="acctDot"></i><span id="acctTxt">Sign in</span></button>
+</header>
+
+<main class="wrap">
+  <section class="view on" id="v-home">
+    <h1 class="hero">Tools that <span>do the work</span> for you</h1>
+    <p class="lead">Twelve useful tools in one app. Generate passwords, check if a website is up, get Telegram alerts, format data and more. Built by Aurelius Marcus.</p>
+    <div class="cta">
+      <button class="btn y" data-go="tools" type="button">Open tools</button>
+      <button class="btn b" id="homeAuthBtn" type="button">Sign up / Log in</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statMembers">0</b><small>Members</small></div>
+      <div class="stat"><b id="statDispatches">0</b><small>Tool runs</small></div>
+      <div class="stat"><b id="statStatus">Online</b><small>Status</small></div>
+    </div>
+    <div class="secH"><b>Why Ultra Tech</b></div>
+    <div class="feat">
+      <div class="card"><h3>&#9889; Instant tools</h3><p>Most tools run right on your phone. No waiting and no install.</p></div>
+      <div class="card"><h3>&#128274; Private by design</h3><p>Passwords, hashes and text you convert are never saved to your history.</p></div>
+      <div class="card"><h3>&#129302; Cloud bots</h3><p>Uptime checks and Telegram alerts run on a worker and report back.</p></div>
+    </div>
+    <div class="secH"><b>Your pending jobs</b></div>
+    <div class="panel" id="pendBox"><p class="sub" style="margin:0">Log in to see your queued worker jobs.</p></div>
+  </section>
+
+  <section class="view" id="v-tools">
+    <h2 class="t">All <span>tools</span></h2>
+    <p class="sub">Tap a tool to use it. Tools marked <b>worker</b> run in the cloud and need you to be logged in.</p>
+    <div class="tools" id="toolGrid"></div>
+  </section>
+
+  <section class="view" id="v-history">
+    <div class="secH" style="margin-top:0"><h2 class="t">Your <span>history</span></h2><div class="cta"><button class="btn b sm" id="refreshBtn" type="button">Refresh</button><button class="btn o sm" id="clearMineBtn" type="button">Clear</button></div></div>
+    <p class="sub" id="histSub">Log in to keep a history of what you run.</p>
+    <div class="panel"><ul class="log" id="myLog"></ul></div>
+  </section>
+
+  <section class="view" id="v-owner">
+    <h2 class="t">Owner <span>controls</span></h2>
+    <p class="sub">Only the owner account can open this.</p>
+    <div class="panel gate" id="ownerGate"><p>Owner controls are locked.</p><div class="cta" style="justify-content:center;margin-top:1rem"><button class="btn o" id="ownerGateBtn" type="button">&#128081; Owner access</button></div></div>
+    <div class="hidden" id="ownerMain">
+      <div class="two">
+        <div class="panel">
+          <div class="row" style="border:0;padding-top:0"><b>System</b><button class="btn b sm" id="logoutOwnerBtn" type="button">Lock owner</button></div>
+          <div class="row"><span>Maintenance mode</span><button class="btn o sm" id="maintBtn" type="button">Turn on</button></div>
+          <div class="row"><span>Export all data</span><button class="btn b sm" id="exportBtn" type="button">Show JSON</button></div>
+          <div class="row"><span>Clear all logs</span><button class="btn o sm" id="clearAllBtn" type="button">Clear</button></div>
+          <div class="row" id="changePassRow"><span>Change owner passcode</span><button class="btn b sm" id="changePassBtn" type="button">Change</button></div>
+          <div class="out" id="exportOut" style="display:none"></div>
+        </div>
+        <div class="panel"><b>Members</b><ul class="log" id="memberList"></ul></div>
+      </div>
+      <div class="panel" style="margin-top:1rem"><b>All activity</b><ul class="log" id="allLog"></ul></div>
+    </div>
+  </section>
+  <footer>&copy; 2026 Ultra Tech &middot; Architected by Aurelius Marcus<br><span id="modeNote"></span></footer>
+</main>
+
+<nav class="nav" aria-label="Main">
+  <button type="button" data-go="home" class="on"><span>&#127968;</span>Home</button>
+  <button type="button" data-go="tools"><span>&#129520;</span>Tools</button>
+  <button type="button" data-go="history"><span>&#128340;</span>History</button>
+  <button type="button" data-go="owner"><span>&#128081;</span>Owner</button>
+</nav>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<dialog id="toolDlg">
+  <div class="sheetH"><div><h3 id="toolTitle"></h3><p class="sub" id="toolDesc" style="margin:0"></p></div><button class="x" type="button" data-close="toolDlg" aria-label="Close">&times;</button></div>
+  <form id="toolForm" novalidate>
+    <div id="toolFields"></div>
+    <div class="cta" style="margin-top:1rem"><button class="btn y" type="submit" id="runBtn">Run</button><button class="btn b" type="button" id="copyBtn">Copy result</button></div>
+  </form>
+  <div class="out" id="toolOut" aria-live="polite">Result appears here.</div>
+</dialog>
+
+<dialog id="authDlg">
+  <div class="sheetH"><h3>Member access</h3><button class="x" type="button" data-close="authDlg" aria-label="Close">&times;</button></div>
+  <div class="tabs"><button class="btn y sm" id="tabLogin" type="button">Log in</button><button class="btn b sm" id="tabSignup" type="button">Sign up</button></div>
+  <form id="authForm" novalidate>
+    <div id="nameWrap" class="hidden"><label for="aName">Name</label><input id="aName" autocomplete="name"></div>
+    <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+    <label for="aPass">Password (6+ characters)</label><input id="aPass" type="password" autocomplete="current-password">
+    <div class="msg" id="authMsg" aria-live="polite"></div>
+    <div class="cta" style="margin-top:.8rem"><button class="btn y" type="submit" id="authSubmit">Log in</button><button class="btn b" type="button" id="demoBtn">Instant demo</button></div>
+  </form>
+</dialog>
+
+<dialog id="acctDlg">
+  <div class="sheetH"><h3 id="acctName">Account</h3><button class="x" type="button" data-close="acctDlg" aria-label="Close">&times;</button></div>
+  <p class="sub" id="acctInfo"></p>
+  <div class="cta"><button class="btn y" id="logoutBtn" type="button">Log out</button><button class="btn b" id="guideBtn" type="button">Hosting guide</button></div>
+  <p class="sub" style="margin-top:1rem">Tip: in Chrome, tap the menu (three dots) and choose <b>Add to Home screen</b> to use Ultra Tech like an app.</p>
+</dialog>
+
+<dialog id="ownerDlg">
+  <div class="sheetH"><h3 id="ownerTitle">Owner access</h3><button class="x" type="button" data-close="ownerDlg" aria-label="Close">&times;</button></div>
+  <form id="ownerForm" novalidate>
+    <label for="oPass" id="oLabel">Owner passcode</label><input id="oPass" type="password" autocomplete="off">
+    <div class="msg" id="ownerMsg" aria-live="polite"></div>
+    <div class="cta" style="margin-top:.8rem"><button class="btn y" type="submit">Continue</button></div>
+  </form>
+</dialog>
+
+<dialog id="guideDlg">
+  <div class="sheetH"><h3>Hosting guide</h3><button class="x" type="button" data-close="guideDlg" aria-label="Close">&times;</button></div>
+  <ol class="steps">
+    <li>Save this page as <code>index.html</code> (all lowercase).</li>
+    <li>Upload it to the top level of your GitHub repository.</li>
+    <li>Settings, then Pages: deploy from branch <code>main</code>, folder <code>/ (root)</code>.</li>
+    <li>Open <code>https://YOUR-USERNAME.github.io/REPOSITORY-NAME/</code>.</li>
+  </ol>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1"></script>
+<script>
+(function(){
+"use strict";
+/* ===== Fill these in after the Supabase setup (see SETUP.md). Leave empty to run in local demo mode. ===== */
+var CFG={url:"https://htzcyplvtojmfxadmsay.supabase.co",key:"sb_publishable_RCwqqpMe99aLc5xLx3JGTA_YpuaqIBG"};
+/* ========================================================================================================== */
+var $=function(id){return document.getElementById(id);};
+var cloud=!!(CFG.url&&CFG.key&&window.supabase);
+var sb=cloud?window.supabase.createClient(CFG.url,CFG.key):null;
+var S={user:null,owner:false,mine:[],all:[],members:[],maint:false,nMembers:0,nDispatch:0};
+
+function toast(m){var t=$("toast"); t.textContent=m; t.classList.remove("hidden"); clearTimeout(toast.h); toast.h=setTimeout(function(){t.classList.add("hidden");},5000);}
+function errText(e){return (e&&e.message)?e.message:"Something went wrong. Try again.";}
+
+/* ---------------- local demo backend (browser only) ---------------- */
+var KEY="ut_db_v1",SKEY="ut_session_v1",OKEY="ut_owner_v1",mem=null;
+function loadDb(){try{var r=localStorage.getItem(KEY); if(r){return JSON.parse(r);}}catch(e){} return mem||{users:[],logs:[],maintenance:false,ownerHash:null};}
+var db=loadDb();
+function saveDb(){mem=db; try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+function getSess(){try{return sessionStorage.getItem(SKEY);}catch(e){return null;}}
+function setSess(v){try{ if(v){sessionStorage.setItem(SKEY,v);}else{sessionStorage.removeItem(SKEY);} }catch(e){}}
+function ownerOn(){try{return sessionStorage.getItem(OKEY)==="1";}catch(e){return false;}}
+function setOwner(v){try{ if(v){sessionStorage.setItem(OKEY,"1");}else{sessionStorage.removeItem(OKEY);} }catch(e){}}
+function hash(s){
+  var enc=new TextEncoder().encode("ut-salt:"+s);
+  if(window.crypto&&crypto.subtle){return crypto.subtle.digest("SHA-256",enc).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});}
+  var h=5381; for(var i=0;i<enc.length;i++){h=((h<<5)+h+enc[i])>>>0;} return Promise.resolve("f"+h);
+}
+function nowStr(){return new Date().toLocaleString();}
+var LB={
+  init:async function(){var e=getSess(),u=db.users.find(function(x){return x.email===e;}); return u?{id:u.email,name:u.name,email:u.email,demo:u.demo}:null;},
+  stats:async function(){return {members:db.users.length,dispatches:db.logs.length};},
+  signup:async function(name,email,pass){
+    var h=await hash(pass);
+    if(db.users.some(function(u){return u.email===email;})){throw new Error("That email already has an account. Log in instead.");}
+    db.users.push({name:name,email:ema
