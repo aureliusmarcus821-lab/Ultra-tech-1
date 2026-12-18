@@ -8,8 +8,8 @@ Environment variables (never put the service key in the web page):
 """
 import ipaddress, json, os, socket, sys, time, urllib.error, urllib.parse, urllib.request
 
-SB = os.environ.get("SUPABASE_URL", "").rstrip("/")
-KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
+SB = os.environ.get("SUPABASE_URL", "").strip().strip('"\'').rstrip("/")
+KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip().strip('"\'')
 TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 notify_times = {}          # user_id -> recent alert timestamps (max 5 per hour)
@@ -20,7 +20,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect)
 
 def auth_headers():
-    h = {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal"}
+    h = {"apikey": KEY, "Content-Type": "application/json", "Prefer": "return=minimal",
+         "User-Agent": "UltraTech-Worker/1.0", "Accept": "application/json"}
     if not KEY.startswith("sb_"):      # legacy JWT keys also go in Authorization; sb_secret_ keys must not
         h["Authorization"] = f"Bearer {KEY}"
     return h
@@ -89,6 +90,9 @@ def main():
     duration = int(sys.argv[sys.argv.index("--duration") + 1]) if "--duration" in sys.argv else 0
     stop_at = time.time() + duration if duration else None
     print("worker started", flush=True)
+    kind = "secret key (sb_secret_)" if KEY.startswith("sb_secret_") else "PUBLISHABLE key (wrong one!)" if KEY.startswith("sb_publishable_") else "legacy JWT" if KEY.startswith("eyJ") else "UNKNOWN format"
+    print(f"check: url host={urllib.parse.urlparse(SB).hostname} key type={kind} key length={len(KEY)}", flush=True)
+    last_err = None
     while stop_at is None or time.time() < stop_at:
         try:
             rows = rest("GET", "dispatches?status=eq.pending&order=id.asc&limit=10") or []
@@ -96,10 +100,21 @@ def main():
                 status, result = handle(row)
                 rest("PATCH", f"dispatches?id=eq.{row['id']}", {"status": status, "result": result})
                 print(f"{row['bot']} #{row['id']} -> {status}", flush=True)
+            last_err = None
         except Exception as e:
-            print("poll failed:", e, flush=True)
+            msg = str(e)
+            if isinstance(e, urllib.error.HTTPError):
+                try:
+                    msg += " | " + e.read().decode("utf-8", "replace")[:300]
+                except Exception:
+                    pass
+            if msg != last_err:          # log each new error once, not every 4 seconds
+                print("poll failed:", msg, flush=True)
+                last_err = msg
+            time.sleep(10)
         time.sleep(4)
     print("worker finished", flush=True)
 
 if __name__ == "__main__":
     main()
+
