@@ -10,8 +10,8 @@ import ipaddress, json, os, socket, sys, time, urllib.error, urllib.parse, urlli
 
 SB = os.environ.get("SUPABASE_URL", "").strip().strip('"\'').rstrip("/")
 KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip().strip('"\'')
-TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
-TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
+TG_TOKEN = "".join(os.environ.get("TELEGRAM_TOKEN", "").split()).strip('"\'')
+TG_CHAT = "".join(os.environ.get("TELEGRAM_CHAT_ID", "").split()).strip('"\'')
 notify_times = {}          # user_id -> recent alert timestamps (max 5 per hour)
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -117,4 +117,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
