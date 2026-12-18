@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="space">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#02050c">
+<title>Ultra Tech | Autonomous Digital Systems by Aurelius Marcus</title>
+<meta name="claude:search" content="Ultra Tech is a blue and yellow mobile-friendly web app with twelve utility tools (password generator, JSON formatter, hash, Base64, lead scorer, uptime checker, Telegram alerts and more), member accounts, activity history and an owner control panel. Works in local demo mode or with a Supabase cloud backend. Also known as a bot dashboard or utility tools hub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230b0f2e%22/%3E%3Cpolygon%20points%3D%2232%2C8%2052%2C20%2052%2C44%2032%2C56%2012%2C44%2012%2C20%22%20fill%3D%22none%22%20stroke%3D%22%235cb8ff%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M23%2022v13a9%209%200%200018%200V22%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M27%2022h10M32%2022v17%22%20stroke%3D%22%23fc3d21%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--a1:#2dd4bf;--a1l:#99f6e4;--a2:#8b5cf6;--a2l:#a78bfa;--a3:#f472b6;--a3l:#f9a8d4;--a2d:#4c2fb8;--a2m:#6d3fd6;--a1rgb:45,212,191;--a2rgb:139,92,246;--a3rgb:244,114,182}
+html[data-accent="ocean"]{--a1:#38bdf8;--a1l:#bae6fd;--a2:#3b82f6;--a2l:#93c5fd;--a3:#fbbf24;--a3l:#fde68a;--a2d:#1e40af;--a2m:#2563eb;--a1rgb:56,189,248;--a2rgb:59,130,246;--a3rgb:251,191,36}
+html[data-accent="sunset"]{--a1:#fb923c;--a1l:#fed7aa;--a2:#e11d48;--a2l:#fda4af;--a3:#facc15;--a3l:#fde68a;--a2d:#9f1239;--a2m:#be123c;--a1rgb:251,146,60;--a2rgb:225,29,72;--a3rgb:250,204,21}
+html[data-accent="emerald"]{--a1:#34d399;--a1l:#a7f3d0;--a2:#16a34a;--a2l:#86efac;--a3:#f5f5f4;--a3l:#ffffff;--a2d:#14532d;--a2m:#166534;--a1rgb:52,211,153;--a2rgb:22,163,74;--a3rgb:245,245,244}
+html[data-accent="royal"]{--a1:#fbbf24;--a1l:#fde68a;--a2:#8b5cf6;--a2l:#c4b5fd;--a3:#fef3c7;--a3l:#fff7e6;--a2d:#4c1d95;--a2m:#6d28d9;--a1rgb:251,191,36;--a2rgb:139,92,246;--a3rgb:254,243,199}
+
+:root{--abyss:#030a18;--navy:#061329;--card:#0b1e3d;--card2:#112a55;--input:#050f21;--blue:#3b82f6;--yellow:#facc15;--bright:#fde047;--amber:#eab308;--text:#f8fafc;--slate:#cbd5e1;--muted:#94a3b8;--line:rgba(96,140,255,.22);--yline:rgba(250,204,21,.4);--ok:#22c55e;--bad:#ef4444;--nav:68px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 12% 0%,rgba(37,99,235,.38),transparent 45%),radial-gradient(circle at 92% 10%,rgba(250,204,21,.13),transparent 38%),linear-gradient(180deg,var(--navy),var(--abyss));background-attachment:fixed;color:var(--text);min-height:100vh;line-height:1.55;overflow-x:hidden;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 24px)}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:var(--yellow)}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+.hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.maint{background:rgba(239,68,68,.16);border-bottom:1px solid rgba(239,68,68,.5);color:#fecaca;text-align:center;padding:.6rem 1rem;font-size:.88rem;font-weight:600}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 18px;background:rgba(3,10,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none}
+.badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--bright),var(--amber));color:var(--abyss);font-weight:900;display:grid;place-items:center;box-shadow:0 0 22px rgba(250,204,21,.3)}
+.brand b{font-size:1.1rem;letter-spacing:.14em;font-weight:900}.brand b span{color:var(--yellow)}
+.chip{font:inherit;font-weight:700;font-size:.85rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.45rem .9rem;cursor:pointer;display:flex;align-items:center;gap:.45rem;max-width:48vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}.chip i.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:.8rem 1.2rem;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;color:var(--text);min-height:46px}
+.btn.y{background:linear-gradient(135deg,var(--bright),var(--yellow));color:var(--abyss);box-shadow:0 8px 28px rgba(250,204,21,.22)}
+.btn.b{background:var(--card2);border-color:rgba(96,140,255,.45)}
+.btn.o{background:transparent;border-color:var(--yline);color:var(--yellow)}
+.btn.sm{padding:.4rem .85rem;font-size:.85rem;min-height:36px;border-radius:10px}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+.view{display:none;padding:22px 0 10px;animation:in .25s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1.hero{font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;font-weight:900;letter-spacing:-.02em}
+h1.hero span{background:linear-gradient(90deg,var(--bright),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--slate);font-size:1.05rem;margin:.9rem 0 1.2rem;max-width:56ch}
+.cta{display:flex;gap:.6rem;flex-wrap:wrap}
+h2.t{font-size:1.5rem;font-weight:800;margin-bottom:.2rem}h2.t span{color:var(--yellow)}
+.sub{color:var(--muted);margin-bottom:1.1rem;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1.6rem 0}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:.9rem}
+.stat b{display:block;font-size:1.6rem;color:var(--yellow);line-height:1.1}.stat small{color:var(--muted);font-size:.78rem}
+.card{background:linear-gradient(160deg,rgba(17,42,85,.85),rgba(11,30,61,.9));border:1px solid var(--line);border-radius:18px;padding:1.1rem;box-shadow:0 14px 34px rgba(2,8,20,.5)}
+.card h3{font-size:1rem;color:var(--bright);margin-bottom:.2rem}.card p{color:var(--slate);font-size:.9rem}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:700px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tool{text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+.tool .ic{font-size:1.7rem;display:block;margin-bottom:.4rem}
+.tool .tg{display:inline-block;font-size:.68rem;border:1px solid var(--yline);color:var(--yellow);border-radius:99px;padding:0 .5rem;margin-top:.5rem}
+.tool:active{transform:scale(.98)}
+.secH{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:1.6rem 0 .7rem}
+.secH b{font-size:1.05rem}
+.feat{display:grid;gap:.7rem;margin-top:.5rem}
+@media(min-width:700px){.feat{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--card);border:1px solid var(--yline);border-radius:18px;padding:1.2rem}
+.gate{text-align:center;padding:1.8rem 1rem;color:var(--slate)}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.9rem 0 .3rem;font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow);outline:none}
+.out{background:var(--input);border:1px solid var(--line);border-radius:12px;padding:.9rem;margin-top:.9rem;min-height:64px;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--bright)}
+.log{list-style:none;margin-top:.4rem}
+.log li{border-bottom:1px solid var(--line);padding:.7rem 0;font-size:.88rem;color:var(--slate)}
+.log li:last-child{border:0}
+.log .h{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.log b{color:var(--yellow)}
+.log .m{color:var(--muted);font-size:.78rem;margin-top:.15rem;word-break:break-word}
+.st{font-size:.7rem;border-radius:99px;padding:.05rem .55rem;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st.done{color:#86efac;border-color:rgba(34,197,94,.5)}.st.pending{color:var(--bright);border-color:var(--yline)}.st.failed{color:#fca5a5;border-color:rgba(239,68,68,.5)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);padding:.65rem 0;font-size:.9rem;flex-wrap:wrap}
+.two{display:grid;gap:1rem}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog{border:1px solid var(--yline);background:var(--card);color:var(--text);border-radius:20px;padding:1.3rem;width:min(460px,94vw);margin:auto;max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(3,10,24,.82)}
+dialog h3{font-size:1.25rem;margin-bottom:.4rem}
+.sheetH{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.x{font:inherit;font-size:1.4rem;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:.2rem .4rem}
+.tabs{display:flex;gap:.5rem;margin:.6rem 0}
+.msg{margin-top:.8rem;font-size:.9rem;min-height:1.2em}.msg.bad{color:#fca5a5}.msg.ok{color:#86efac}
+ol.steps{padding-left:1.2rem;color:var(--slate);font-size:.95rem}ol.steps li{margin:.5rem 0}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:var(--card2);border:1px solid var(--yline);color:var(--text);padding:.7rem 1.1rem;border-radius:12px;max-width:92vw;z-index:99;font-size:.9rem}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:space-around;background:rgba(3,10,24,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--yline);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{font:inherit;flex:1;max-width:160px;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:.4rem 0;cursor:pointer;font-size:.72rem;font-weight:700;border-radius:12px;min-height:54px}
+.nav button span{font-size:1.35rem;line-height:1}
+.nav button.on{color:var(--yellow);background:rgba(250,204,21,.09)}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:1.5rem 0 .5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.topR{display:flex;align-items:center;gap:.5rem;min-width:0}
+/* ---- mission control: deep space ---- */
+.opsbar{display:none}
+html[data-theme="space"]{--abyss:#02050c;--navy:#07101f;--card:#0b1426;--card2:#121a3a;--input:#050a16;--blue:var(--a2);--yellow:var(--a1);--bright:var(--a1l);--amber:var(--a3);--text:#f2fffc;--slate:#d4e8ee;--muted:#8fb0c4;--line:rgba(150,210,225,.24);--yline:rgba(var(--a1rgb),.5)}
+html[data-theme="space"] body{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;background-color:#02050c;background-image:
+radial-gradient(1px 1px at 30px 40px,#fff,transparent),radial-gradient(1px 1px at 120px 90px,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 200px 20px,#cfe6ff,transparent),radial-gradient(1px 1px at 70px 160px,rgba(255,255,255,.6),transparent),
+linear-gradient(rgba(150,210,225,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,210,225,.05) 1px,transparent 1px),
+radial-gradient(ellipse at 85% 0%,rgba(var(--a2rgb),.32),transparent 50%),radial-gradient(ellipse at 0% 40%,rgba(var(--a1rgb),.30),transparent 55%),linear-gradient(180deg,#07101f,#02050c);
+background-size:240px 200px,260px 220px,300px 240px,220px 260px,40px 40px,40px 40px,auto,auto,auto;background-attachment:fixed}
+html[data-theme="space"] .mono,html[data-theme="space"] .opsbar,html[data-theme="space"] .tl,html[data-theme="space"] .out,html[data-theme="space"] label,html[data-theme="space"] .stat small,html[data-theme="space"] .st{font-family:"Share Tech Mono","JetBrains Mono",ui-monospace,monospace}
+html[data-theme="space"] h1.hero,html[data-theme="space"] h2.t,html[data-theme="space"] dialog h3{font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+html[data-theme="space"] h1.hero{font-size:clamp(1.8rem,7.5vw,2.8rem);line-height:1.12;position:relative;z-index:1}
+html[data-theme="space"] h1.hero::before{content:attr(data-k);display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:.7rem;letter-spacing:.24em;color:var(--amber);margin-bottom:.7rem}
+html[data-theme="space"] h1.hero span{background:none;color:var(--bright);-webkit-text-fill-color:var(--bright)}
+html[data-theme="space"] h2.t::before{content:"";display:inline-block;width:10px;height:10px;background:var(--amber);border-radius:50%;margin-right:.6rem;vertical-align:middle}
+html[data-theme="space"] #v-home{position:relative}
+html[data-theme="space"] .orbit{display:block;position:absolute;right:-90px;top:-10px;width:300px;height:300px;opacity:.5;pointer-events:none;z-index:0}
+.orbit{display:none}
+html[data-theme="space"] .lead{position:relative;z-index:1}
+html[data-theme="space"] #v-home .cta,html[data-theme="space"] .stats{position:relative;z-index:1}
+html[data-theme="space"] .opsbar{display:flex;justify-content:space-between;gap:.6rem;background:#000;color:var(--slate);font-size:.68rem;letter-spacing:.16em;padding:.4rem 18px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+html[data-theme="space"] .opsbar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:.4rem;box-shadow:0 0 6px #22c55e}
+html[data-theme="space"] .top{background:rgba(2,5,12,.92);border-bottom:1px solid var(--line)}
+html[data-theme="space"] .badge{background:#f2fffc;color:#0b0820;border-radius:50%;box-shadow:inset 0 0 0 3px var(--a3);font-weight:900}
+html[data-theme="space"] .brand b{font-weight:800;letter-spacing:.28em;font-size:.95rem}
+html[data-theme="space"] .brand b span{color:var(--yellow)}
+html[data-theme="space"] .chip{border-radius:2px;background:#0b1426;border:1px solid var(--yline);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-family:"Share Tech Mono",monospace}
+html[data-theme="space"] .card,html[data-theme="space"] .stat,html[data-theme="space"] .panel{position:relative;background:linear-gradient(180deg,rgba(14,24,46,.85),rgba(7,14,30,.92));border:1px solid var(--line);border-radius:2px;box-shadow:none}
+html[data-theme="space"] .card::before,html[data-theme="space"] .stat::before{content:"";position:absolute;top:-1px;left:-1px;width:26px;height:2px;background:var(--amber)}
+html[data-theme="space"] .card h3{color:var(--bright);font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+html[data-theme="space"] .stat b{color:#fff;font-weight:300;font-size:1.7rem;letter-spacing:.02em}
+html[data-theme="space"] .stat small{text-transform:uppercase;letter-spacing:.16em;font-size:.65rem}
+html[data-theme="space"] .btn{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700}
+html[data-theme="space"] .btn.y{background:#f2fffc;color:#05030f;border:1px solid #fff;box-shadow:none}
+html[data-theme="space"] .btn.b{background:var(--a2d);border:1px solid var(--a2);box-shadow:none}
+html[data-theme="space"] .btn.o{background:transparent;border:1px solid var(--amber);color:var(--a3l);box-shadow:none}
+html[data-theme="space"] input,html[data-theme="space"] select,html[data-theme="space"] textarea{background:var(--input);border:1px solid var(--line);border-radius:2px;color:var(--text)}
+html[data-theme="space"] input:focus,html[data-theme="space"] select:focus,html[data-theme="space"] textarea:focus{border-color:var(--yellow)}
+html[data-theme="space"] label{text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:var(--muted)}
+html[data-theme="space"] .out{background:#000;color:var(--a1l);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:2px}
+html[data-theme="space"] .st{border-radius:2px;text-transform:uppercase;letter-spacing:.1em}
+html[data-theme="space"] dialog{background:#0b1426;border:1px solid var(--yline);border-top:3px solid var(--amber);border-radius:2px;box-shadow:0 0 60px rgba(var(--a1rgb),.2)}
+html[data-theme="space"] .nav{background:rgba(2,5,12,.96);border-top:1px solid var(--line)}
+html[data-theme="space"] .nav button{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-family:"Share Tech Mono",monospace;font-size:.66rem}
+html[data-theme="space"] .nav button.on{color:#fff;background:rgba(var(--a1rgb),.12);box-shadow:inset 0 2px 0 var(--amber)}
+html[data-theme="space"] .toast{background:#0b1426;border:1px solid var(--yline);border-radius:2px}
+html[data-theme="space"] .secH b{text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--muted);font-weight:600}
+html[data-theme="space"] .row{border-bottom:1px solid var(--line)}
+html[data-theme="space"] footer{text-transform:uppercase;letter-spacing:.14em;font-size:.65rem}
+/* telemetry panel */
+.tele{display:none}
+html[data-theme="space"] .tele{display:block}
+.tl{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tl:last-child{border:0}
+.tl b{color:#fff;font-weight:400;text-align:right}
+.tl .g{grid-column:1/-1;height:3px;background:rgba(150,210,225,.18);position:relative}
+.tl .g i{position:absolute;left:0;top:0;bottom:0;background:var(--yellow);width:0;transition:width .6s}
+.tl .g i.warn{background:var(--amber)}
+
+/* high-tech icons */
+.icb{width:46px;height:46px;display:grid;place-items:center;position:relative;color:var(--yellow);background:radial-gradient(circle at 50% 40%,rgba(var(--a1rgb),.22),rgba(var(--a1rgb),.04) 70%);border:1px solid var(--yline);border-radius:2px;margin-bottom:.6rem;box-shadow:inset 0 0 14px rgba(var(--a1rgb),.18),0 0 14px rgba(var(--a1rgb),.18)}
+.icb::before,.icb::after{content:"";position:absolute;width:8px;height:8px;border:2px solid var(--amber)}
+.icb::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.icb::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.icb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px currentColor)}
+.icb.sm{width:34px;height:34px;margin:0 .4rem 0 0;display:inline-grid;vertical-align:middle}
+.icb.sm svg{width:20px;height:20px}
+.tool:hover .icb,.tool:focus-visible .icb{color:#fff;box-shadow:inset 0 0 18px rgba(var(--a1rgb),.4),0 0 22px rgba(var(--a1rgb),.5)}
+.ni svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav button .ni{font-size:0;line-height:0;display:block}
+.nav button.on .ni svg{filter:drop-shadow(0 0 6px currentColor)}
+.fi{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:.5rem;vertical-align:middle;color:var(--yellow);border:1px solid var(--yline);background:rgba(var(--a1rgb),.1)}
+.fi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* logo */
+.brand{gap:.7rem}
+.logo{width:50px;height:50px;flex:none;display:block;filter:drop-shadow(0 0 8px rgba(var(--a1rgb),.55))}
+.logo svg{width:100%;height:100%;display:block;overflow:visible}
+.lg-r1{transform-origin:32px 32px;animation:lgs 9s linear infinite}
+.lg-r2{transform-origin:32px 32px;animation:lgs 40s linear infinite reverse}
+@keyframes lgs{to{transform:rotate(360deg)}}
+.wm{display:flex;flex-direction:column;line-height:1.1}
+.wm b{font-size:1rem;letter-spacing:.3em;font-weight:800}
+.wm small{font-family:"Share Tech Mono","JetBrains Mono",monospace;font-size:.52rem;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);margin-top:.3rem;white-space:nowrap}
+
+/* creator signature */
+.sig{position:relative;text-align:center;margin:1.8rem 0 .4rem;padding:1.6rem 1rem 1.4rem;border-top:1px solid var(--yline);border-bottom:1px solid var(--yline);background:radial-gradient(ellipse at 50% 0%,rgba(var(--a1rgb),.14),transparent 70%);overflow:hidden}
+.sig::before{content:"AM";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:9rem;line-height:1;letter-spacing:.05em;color:rgba(143,168,255,.07);pointer-events:none}
+.sig>*{position:relative}
+.sl{display:block;font-family:"Share Tech Mono",monospace;font-size:.66rem;letter-spacing:.38em;text-transform:uppercase;color:var(--amber)}
+.sn{font-family:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(1.9rem,9.2vw,3.2rem);white-space:nowrap;line-height:1.15;letter-spacing:.03em;margin:.45rem 0 .2rem;background:linear-gradient(100deg,var(--a1l) 0%,#ffffff 30%,#a7f3d0 50%,#ffffff 70%,var(--a1l) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(var(--a1rgb),.45));animation:shim 7s ease-in-out infinite}
+@keyframes shim{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.sr{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.5rem auto .6rem;max-width:280px}
+.sr i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--yellow))}
+.sr i:last-child{background:linear-gradient(270deg,transparent,var(--yellow))}
+.sr em{font-style:normal;color:var(--amber);font-size:.7rem;text-shadow:0 0 10px var(--amber)}
+.ss{display:block;font-family:"Share Tech Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fn{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:1.15em;letter-spacing:.04em;text-transform:none;color:var(--bright)}
+
+/* NASA tab */
+.view .panel+.panel,.view .panel+.panel.np{margin-top:1rem}
+.npH{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.4rem}
+.npH b{font-size:.95rem;text-transform:uppercase;letter-spacing:.12em}
+.tag{font-family:"Share Tech Mono",monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--amber);color:var(--a3l);padding:.05rem .5rem;border-radius:2px}
+.kvrow{display:flex;gap:.5rem;align-items:center}.kvrow input{flex:1;min-width:0}
+.rad{display:block;margin:.6rem auto 0;border-radius:50%;border:1px solid rgba(120,230,170,.35);max-width:100%;cursor:crosshair}
+#sky.rad{border-color:rgba(120,200,255,.4)}
+.map{display:block;width:100%;border:1px solid var(--line);border-radius:2px;margin:.4rem 0}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.7rem}
+.kvi{border:1px solid var(--line);padding:.5rem .6rem;background:rgba(5,3,15,.5)}
+.kvi small{display:block;font-family:"Share Tech Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kvi b{font-weight:600;font-size:.95rem;word-break:break-word}
+.secH2{margin:1rem 0 .4rem;font-family:"Share Tech Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bars{display:flex;gap:.4rem;align-items:flex-end;height:120px;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
+.bcol i{display:block;width:100%;max-width:28px;background:linear-gradient(180deg,var(--yellow),var(--a2d))}
+.bcol em{font-style:normal;font-size:.7rem}.bcol small{font-size:.58rem;color:var(--muted);font-family:"Share Tech Mono",monospace}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.6rem}
+.th{padding:0;border:1px solid var(--line);background:#000;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.pic{width:100%;height:auto;display:block;border:1px solid var(--line);margin:.6rem 0}
+.apt{font-size:1.05rem;margin:.6rem 0 .1rem;text-transform:uppercase;letter-spacing:.06em}
+.apx{color:var(--slate);font-size:.88rem;margin:.5rem 0}
+.m{color:var(--muted);font-size:.78rem;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.chipl{font-family:"Share Tech Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--yline);padding:.35rem .6rem;color:var(--bright);text-decoration:none}
+.nav button{min-width:0;font-size:.62rem;letter-spacing:.06em}
+
+/* Aurora */
+html[data-theme="space"] .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a1));background-size:200% 100%;animation:aur 9s linear infinite}
+@keyframes aur{to{background-position:200% 0}}
+html[data-theme="space"] .btn.y{background:linear-gradient(135deg,var(--a1l),var(--a1));color:#031a17;border:1px solid var(--a1l)}
+html[data-theme="space"] .btn.b{background:linear-gradient(135deg,var(--a2m),var(--a2d));border:1px solid var(--a2l)}
+html[data-theme="space"] .stat b{background:linear-gradient(90deg,var(--a1l),var(--a2l));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-theme="space"] h1.hero span{background:linear-gradient(90deg,var(--a1l),var(--a2l),var(--a3l));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* customizer */
+.annc{background:linear-gradient(90deg,rgba(var(--a1rgb),.28),rgba(var(--a2rgb),.28));color:var(--text);text-align:center;padding:.5rem 18px;font-size:.82rem;border-bottom:1px solid var(--line)}
+.swatches{display:flex;flex-wrap:wrap;gap:.5rem}
+.sw{border:1px solid var(--line);background:var(--input);color:var(--text);padding:.5rem .7rem;display:flex;align-items:center;gap:.3rem;font:inherit;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.sw i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sw i:last-of-type{margin-right:.35rem}
+.sw[aria-pressed="true"]{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1);background:rgba(var(--a1rgb),.12)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+html[data-theme="space"] .ck{display:flex;align-items:center;gap:.5rem;margin:0;font-size:.82rem;text-transform:none;letter-spacing:0;color:var(--text);font-family:inherit}
+.ck input{width:18px;height:18px;flex:none;accent-color:var(--a1)}
+</style>
+</head>
+<body>
+<div class="maint hidden" id="maintBar">Maintenance mode is on. Worker tools are paused until the owner turns it off.</div>
+<div class="annc hidden" id="annc" role="status"></div>
+<div class="opsbar"><span><i></i>All systems nominal</span><span id="clk">UTC --:--:--</span></div>
+<header class="top">
+  <a class="brand" href="#" id="brandLink" aria-label="Ultra Tech home">
+    <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" style="stop-color:var(--a1)"/></linearGradient>
+        <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a3l)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient>
+        <radialGradient id="lgC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-opacity=".35" style="stop-color:var(--a1)"/><stop offset="1" stop-opacity="0" style="stop-color:var(--a1)"/></radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="31" fill="url(#lgC)"/>
+      <g class="lg-r2"><circle cx="32" cy="32" r="29.500" fill="none" stroke="url(#lgA)" stroke-width="1.200" stroke-dasharray="1.500 3.300"/></g>
+      <circle cx="32" cy="32" r="25.500" fill="none" stroke-opacity=".55" stroke-width=".8" style="stroke:var(--a1)"/>
+      <g transform="rotate(-30 32 32)"><ellipse cx="32" cy="32" rx="30" ry="10.500" fill="none" stroke-opacity=".6" stroke-width=".8" style="stroke:var(--a2l)"/>
+        <g class="lg-r1"><circle cx="62" cy="32" r="2.800" fill="url(#lgB)"/></g></g>
+      <polygon points="32,11.500 49.700,21.800 49.700,42.200 32,52.500 14.300,42.200 14.300,21.800" fill="#0b0f2e" fill-opacity=".85" stroke="url(#lgA)" stroke-width="1.700" stroke-linejoin="round"/>
+      <g fill="#fff"><circle cx="32" cy="11.500" r="1.300"/><circle cx="49.700" cy="21.800" r="1.300"/><circle cx="49.700" cy="42.200" r="1.300"/><circle cx="32" cy="52.500" r="1.300"/><circle cx="14.300" cy="42.200" r="1.300"/><circle cx="14.300" cy="21.800" r="1.300"/></g>
+      <path d="M23 22.500v12.500a9 9 0 0018 0V22.500" fill="none" stroke="url(#lgA)" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M27 22.500h10M32 22.500v17" fill="none" stroke="url(#lgB)" stroke-width="2.400" stroke-linecap="round"/>
+    </svg></span>
+    <span class="wm"><b id="wmB">ULTRA<span>TECH</span></b><small id="wmS">Autonomous Systems</small></span>
+  </a>
+  <div class="topR"><div class="topR"><button class="chip" id="acctBtn" type="button"><i id="acctDot"></i><span id="acctTxt">Sign in</span></button></div></div>
+</header>
+
+<main class="wrap">
+  <section class="view on" id="v-home">
+    <svg class="orbit" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke-width="1" style="stroke:var(--a2l)"><circle cx="150" cy="150" r="140"/><circle cx="150" cy="150" r="100" stroke-dasharray="3 5"/><ellipse cx="150" cy="150" rx="140" ry="55" transform="rotate(-25 150 150)"/><circle cx="150" cy="150" r="42"/></g><circle cx="262" cy="106" r="5" style="fill:var(--a3)"/><circle cx="150" cy="150" r="14" opacity=".7" style="fill:var(--a2)"/></svg>
+    <h1 class="hero" id="heroH" data-k="MISSION CONTROL  /  ULTRA TECH">Tools that <span>do the work</span> for you</h1>
+    <p class="lead" id="heroP">Twelve useful tools in one app. Generate passwords, check if a website is up, get Telegram alerts, format data and more.</p>
+    <div class="cta">
+      <button class="btn y" data-go="tools" type="button">Open tools</button>
+      <button class="btn b" id="homeAuthBtn" type="button">Sign up / Log in</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statMembers">0</b><small>Members</small></div>
+      <div class="stat"><b id="statDispatches">0</b><small>Tool runs</small></div>
+      <div class="stat"><b id="statStatus">Online</b><small>Status</small></div>
+    </div>
+            <div class="sig" id="sigBox">
+      <span class="sl" id="sigRole">Architect &amp; Creator</span>
+      <div class="sn" id="sigName">Aurelius Marcus</div>
+      <div class="sr"><i></i><em>&#9670;</em><i></i></div>
+      <span class="ss" id="sigFounder">Founder &middot; Ultra Tech</span>
+    </div>
+    <div class="cta hidden" id="contactRow" style="justify-content:center;margin-top:1rem"></div>
+    <div class="secH" id="teleH"><b>Mission telemetry</b></div>
+    <div class="panel tele" id="tele">
+      <div class="tl"><span>Uplink</span><b id="tLink">--</b><div class="g"><i id="gLink"></i></div></div>
+      <div class="tl"><span>Systems online</span><b id="tSys">12 / 12</b><div class="g"><i style="width:100%"></i></div></div>
+      <div class="tl"><span>Worker queue</span><b id="tQueue">0</b><div class="g"><i id="gQueue"></i></div></div>
+      <div class="tl"><span>Mission elapsed</span><b id="tMet">00:00:00</b><div class="g"><i id="gMet"></i></div></div>
+    </div>
+    <div class="secH"><b id="whyH">Why Ultra Tech</b></div>
+    <div class="feat">
+      <div class="card"><h3><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Instant tools</h3><p>Most tools run right on your phone. No waiting and no install.</p></div>
+      <div class="card"><h3><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Private by design</h3><p>Passwords, hashes and text you convert are never saved to your history.</p></div>
+      <div class="card"><h3><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5.500 5.500 0 0110.500-1A4.500 4.500 0 0117 18z"/></svg></span>Cloud bots</h3><p>Uptime checks and Telegram alerts run on a worker and report back.</p></div>
+    </div>
+    <div class="secH"><b>Your pending jobs</b></div>
+    <div class="panel" id="pendBox"><p class="sub" style="margin:0">Log in to see your queued worker jobs.</p></div>
+  </section>
+
+  <section class="view" id="v-tools">
+    <h2 class="t">All <span>tools</span></h2>
+    <p class="sub">Tap a tool to use it. Tools marked <b>worker</b> run in the cloud and need you to be logged in.</p>
+    <div class="tools" id="toolGrid"></div>
+  </section>
+
+    <section class="view" id="v-nasa">
+    <h2 class="t">NASA <span>data</span></h2>
+    <p class="sub">Live readings from public NASA services. Tap a button to load each panel.</p>
+
+    <div class="panel">
+      <div class="secH" style="margin:0 0 .5rem"><b>NASA API key</b></div>
+      <div class="kvrow"><input id="nKey" placeholder="DEMO_KEY" autocomplete="off" spellcheck="false" aria-label="NASA API key"><button class="btn b sm" id="nKeySave" type="button">Save</button></div>
+      <p class="sub" style="margin:.6rem 0 0;font-size:.8rem">DEMO_KEY allows about 30 requests an hour. For more, get a free key at <a href="https://api.nasa.gov/" target="_blank" rel="noopener">api.nasa.gov</a> and paste it here. It is saved only in this browser.</p>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>Asteroid radar</b><span class="tag">NeoWs</span></div>
+      <p class="sub">Near-Earth objects for the next 7 days. Distance from the center is how far each one passes (log scale, 1 LD = distance to the Moon). Angle is the day and time of closest approach.</p>
+      <canvas id="radar" class="rad" width="340" height="340" aria-label="Asteroid radar"></canvas>
+      <div class="cta" style="margin-top:.8rem"><button class="btn y sm" id="neoBtn" type="button">Scan this week</button></div>
+      <div class="msg" id="neoMsg"></div>
+      <div class="out hidden" id="neoSel"></div>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>Asteroid statistics</b><span class="tag">7 days</span></div>
+      <div id="neoStats"><p class="sub" style="margin:0">Run the asteroid scan to see statistics.</p></div>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>ISS tracker and radar</b><span class="tag">Live</span></div>
+      <canvas id="issMap" class="map" width="680" height="340" aria-label="ISS position map"></canvas>
+      <div class="kv" id="issKv"></div>
+      <div class="cta" style="margin-top:.8rem"><button class="btn y sm" id="issBtn" type="button">Start tracking</button><button class="btn b sm" id="skyBtn" type="button">My radar reading</button><a class="btn o sm hidden" id="issOsm" target="_blank" rel="noopener" href="#">Open map</a></div>
+      <div class="msg" id="issMsg"></div>
+      <canvas id="sky" class="rad hidden" width="300" height="300" aria-label="Sky radar for the ISS"></canvas>
+      <div class="kv hidden" id="skyKv"></div>
+      <div id="issStats" class="kv"></div>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>Astronomy Picture of the Day</b><span class="tag">APOD</span></div>
+      <div class="kvrow"><input id="apodDate" type="date" aria-label="APOD date"><button class="btn y sm" id="apodBtn" type="button">Load</button></div>
+      <div class="msg" id="apodMsg"></div>
+      <div id="apodOut"></div>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>Earth from deep space</b><span class="tag">EPIC</span></div>
+      <p class="sub">The most recent full-disc photo of Earth from the DSCOVR satellite, about 1.5 million km away.</p>
+      <div class="cta"><button class="btn y sm" id="epicBtn" type="button">Load latest Earth</button></div>
+      <div class="msg" id="epicMsg"></div>
+      <div id="epicOut"></div>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>NASA image library</b><span class="tag">Search</span></div>
+      <form id="imgForm" class="kvrow" novalidate><input id="imgQ" placeholder="Try: Apollo 11, Hubble, Mars" aria-label="Search NASA images"><button class="btn y sm" type="submit">Search</button></form>
+      <div class="msg" id="imgMsg"></div>
+      <div class="thumbs" id="imgOut"></div>
+    </div>
+
+    <div class="panel np">
+      <div class="npH"><b>Key NASA missions</b><span class="tag">Facts</span></div>
+      <ul class="log" id="missions"></ul>
+      <div class="chips" id="srcLinks"></div>
+    </div>
+  </section>
+  <section class="view" id="v-history">
+    <div class="secH" style="margin-top:0"><h2 class="t">Your <span>history</span></h2><div class="cta"><button class="btn b sm" id="refreshBtn" type="button">Refresh</button><button class="btn o sm" id="clearMineBtn" type="button">Clear</button></div></div>
+    <p class="sub" id="histSub">Log in to keep a history of what you run.</p>
+    <div class="panel"><ul class="log" id="myLog"></ul></div>
+  </section>
+
+  <section class="view" id="v-owner">
+    <h2 class="t">Owner <span>controls</span></h2>
+    <p class="sub">Only the owner account can open this.</p>
+    <div class="panel gate" id="ownerGate"><p>Owner controls are locked.</p><div class="cta" style="justify-content:center;margin-top:1rem"><button class="btn o" id="ownerGateBtn" type="button">Owner access</button></div></div>
+    <div class="hidden" id="ownerMain">
+      <div class="panel" id="custPanel">
+        <div class="npH"><b>Site customizer</b><span class="tag">Live preview</span></div>
+        <p class="sub" style="font-size:.82rem">Changes show instantly here. Tap Save to publish them to every visitor.</p>
+        <label for="cBrand">Brand name</label><input id="cBrand" maxlength="24" autocomplete="off">
+        <label for="cTag">Tagline under the logo</label><input id="cTag" maxlength="40" autocomplete="off">
+        <label for="cHead">Headline (put *stars* around the highlighted words)</label><input id="cHead" maxlength="90" autocomplete="off">
+        <label for="cIntro">Intro text</label><textarea id="cIntro" maxlength="300" style="min-height:80px"></textarea>
+        <label for="cBanner">Announcement banner (leave empty to hide)</label><input id="cBanner" maxlength="120" autocomplete="off">
+        <label for="cRole">Creator label</label><input id="cRole" maxlength="40" autocomplete="off">
+        <label for="cName">Creator name</label><input id="cName" maxlength="40" autocomplete="off">
+        <label for="cFounder">Creator subtitle</label><input id="cFounder" maxlength="50" autocomplete="off">
+        <label for="cWa">WhatsApp number (with country code, digits only)</label><input id="cWa" inputmode="tel" maxlength="20" autocomplete="off" placeholder="2547XXXXXXXX">
+        <label for="cMail">Contact email</label><input id="cMail" type="email" maxlength="80" autocomplete="off">
+        <label>Color palette</label><div class="swatches" id="swatches"></div>
+        <label>Tools visible to visitors</label><div class="checks" id="toolToggles"></div>
+        <label>Sections</label>
+        <div class="checks"><label class="ck"><input type="checkbox" id="cSig"> Creator signature</label><label class="ck"><input type="checkbox" id="cTele"> Mission telemetry</label><label class="ck"><input type="checkbox" id="cNasa"> NASA tab</label></div>
+        <div class="cta" style="margin-top:1rem"><button class="btn y" id="custSave" type="button">Save and publish</button><button class="btn o" id="custReset" type="button">Reset to default</button></div>
+        <div class="msg" id="custMsg" aria-live="polite"></div>
+      </div>
+      <div class="two" style="margin-top:1rem">
+        <div class="panel">
+          <div class="row" style="border:0;padding-top:0"><b>System</b><button class="btn b sm" id="logoutOwnerBtn" type="button">Lock owner</button></div>
+          <div class="row"><span>Maintenance mode</span><button class="btn o sm" id="maintBtn" type="button">Turn on</button></div>
+          <div class="row"><span>Export all data</span><button class="btn b sm" id="exportBtn" type="button">Show JSON</button></div>
+          <div class="row"><span>Clear all logs</span><button class="btn o sm" id="clearAllBtn" type="button">Clear</button></div>
+          <div class="row" id="changePassRow"><span>Change owner passcode</span><button class="btn b sm" id="changePassBtn" type="button">Change</button></div>
+          <div class="out" id="exportOut" style="display:none"></div>
+        </div>
+        <div class="panel"><b>Members</b><ul class="log" id="memberList"></ul></div>
+      </div>
+      <div class="panel" style="margin-top:1rem"><b>All activity</b><ul class="log" id="allLog"></ul></div>
+    </div>
+  </section>
+  <footer>&copy; 2026 <span id="footBrand">Ultra Tech</span> &middot; Architected by <span class="fn" id="footName">Aurelius Marcus</span><br><span id="modeNote"></span></footer>
+</main>
+
+<nav class="nav" aria-label="Main">
+  <button type="button" data-go="home" class="on"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Home</button>
+  <button type="button" data-go="tools"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></span>Tools</button>
+  <button type="button" data-go="nasa"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.500" transform="rotate(-20 12 12)"/></svg></span>NASA</button>
+  <button type="button" data-go="history"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg></span>History</button>
+  <button type="button" data-go="owner"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z"/></svg></span>Owner</button>
+</nav>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<dialog id="toolDlg">
+  <div class="sheetH"><div><h3 id="toolTitle"></h3><p class="sub" id="toolDesc" style="margin:0"></p></div><button class="x" type="button" data-close="toolDlg" aria-label="Close">&times;</button></div>
+  <form id="toolForm" novalidate>
+    <div id="toolFields"></div>
+    <div class="cta" style="margin-top:1rem"><button class="btn y" type="submit" id="runBtn">Run</button><button class="btn b" type="button" id="copyBtn">Copy result</button></div>
+  </form>
+  <div class="out" id="toolOut" aria-live="polite">Result appears here.</div>
+</dialog>
+
+<dialog id="authDlg">
+  <div class="sheetH"><h3>Member access</h3><button class="x" type="button" data-close="authDlg" aria-label="Close">&times;</button></div>
+  <div class="tabs"><button class="btn y sm" id="tabLogin" type="button">Log in</button><button class="btn b sm" id="tabSignup" type="button">Sign up</button></div>
+  <form id="authForm" novalidate>
+    <div id="nameWrap" class="hidden"><label for="aName">Name</label><input id="aName" autocomplete="name"></div>
+    <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+    <label for="aPass">Password (6+ characters)</label><input id="aPass" type="password" autocomplete="current-password">
+    <div class="msg" id="authMsg" aria-live="polite"></div>
+    <div class="cta" style="margin-top:.8rem"><button class="btn y" type="submit" id="authSubmit">Log in</button><button class="btn b" type="button" id="demoBtn">Instant demo</button></div>
+  </form>
+</dialog>
+
+<dialog id="acctDlg">
+  <div class="sheetH"><h3 id="acctName">Account</h3><button class="x" type="button" data-close="acctDlg" aria-label="Close">&times;</button></div>
+  <p class="sub" id="acctInfo"></p>
+  <div class="cta"><button class="btn y" id="logoutBtn" type="button">Log out</button><button class="btn b" id="guideBtn" type="button">Hosting guide</button></div>
+  <p class="sub" style="margin-top:1rem">Tip: in Chrome, tap the menu (three dots) and choose <b>Add to Home screen</b> to use Ultra Tech like an app.</p>
+</dialog>
+
+<dialog id="ownerDlg">
+  <div class="sheetH"><h3 id="ownerTitle">Owner access</h3><button class="x" type="button" data-close="ownerDlg" aria-label="Close">&times;</button></div>
+  <form id="ownerForm" novalidate>
+    <label for="oPass" id="oLabel">Owner passcode</label><input id="oPass" type="password" autocomplete="off">
+    <div class="msg" id="ownerMsg" aria-live="polite"></div>
+    <div class="cta" style="margin-top:.8rem"><button class="btn y" type="submit">Continue</button></div>
+  </form>
+</dialog>
+
+<dialog id="imgDlg">
+  <div class="sheetH"><h3 id="imgTitle"></h3><button class="x" type="button" data-close="imgDlg" aria-label="Close">&times;</button></div>
+  <img id="imgBig" class="pic" alt="">
+  <div class="m" id="imgMeta"></div><p class="apx" id="imgDesc"></p>
+  <a class="btn o sm hidden" id="imgLink" target="_blank" rel="noopener" href="#">View on NASA</a>
+</dialog>
+
+<dialog id="guideDlg">
+  <div class="sheetH"><h3>Hosting guide</h3><button class="x" type="button" data-close="guideDlg" aria-label="Close">&times;</button></div>
+  <ol class="steps">
+    <li>Save this page as <code>index.html</code> (all lowercase).</li>
+    <li>Upload it to the top level of your GitHub repository.</li>
+    <li>Settings, then Pages: deploy from branch <code>main</code>, folder <code>/ (root)</code>.</li>
+    <li>Open <code>https://YOUR-USERNAME.github.io/REPOSITORY-NAME/</code>.</li>
+  </ol>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1"></script>
+<script>
+(function(){
+"use strict";
+/* ===== Fill these in after the Supabase setup (see SETUP.md). Leave empty to run in local demo mode. ===== */
+var CFG={url:"https://htzcyplvtojmfxadmsay.supabase.co",key:"sb_publishable_RCwqqpMe99aLc5xLx3JGTA_YpuaqIBG"};
+/* ========================================================================================================== */
+var $=function(id){return document.getElementById(id);};
+var cloud=!!(CFG.url&&CFG.key&&window.supabase);
+var sb=cloud?window.supabase.createClient(CFG.url,CFG.key):null;
+var S={user:null,owner:false,mine:[],all:[],members:[],maint:false,nMembers:0,nDispatch:0};
+
+function toast(m){var t=$("toast"); t.textContent=m; t.classList.remove("hidden"); clearTimeout(toast.h); toast.h=setTimeout(function(){t.classList.add("hidden");},5000);}
+function errText(e){return (e&&e.message)?e.message:"Something went wrong. Try again.";}
+
+/* ---------------- local demo backend (browser only) ---------------- */
+var KEY="ut_db_v1",SKEY="ut_session_v1",OKEY="ut_owner_v1",mem=null;
+function loadDb(){try{var r=localStorage.getItem(KEY); if(r){return JSON.parse(r);}}catch(e){} return mem||{users:[],logs:[],maintenance:false,ownerHash:null};}
+var db=loadDb();
+function saveDb(){mem=db; try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+function getSess(){try{return sessionStorage.getItem(SKEY);}catch(e){return null;}}
+function setSess(v){try{ if(v){sessionStorage.setItem(SKEY,v);}else{sessionStorage.removeItem(SKEY);} }catch(e){}}
+function ownerOn(){try{return sessionStorage.getItem(OKEY)==="1";}catch(e){return false;}}
+function setOwner(v){try{ if(v){sessionStorage.setItem(OKEY,"1");}else{sessionStorage.removeItem(OKEY);} }catch(e){}}
+function hash(s){
+  var enc=new TextEncoder().encode("ut-salt:"+s);
+  if(window.crypto&&crypto.subtle){return crypto.subtle.digest("SHA-256",enc).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});}
+  var h=5381; for(var i=0;i<enc.length;i++){h=((h<<5)+h+enc[i])>>>0;} return Promise.resolve("f"+h);
+}
+function nowStr(){return new Date().toLocaleString();}
+var LB={
+  init:async function(){var e=getSess(),u=db.users.find(function(x){return x.email===e;}); return u?{id:u.email,name:u.name,email:u.email,demo:u.demo}:null;},
+  stats:async function(){return {members:db.users.length,dispatches:db.logs.length};},
+  signup:async function(name,email,pass){
+    var h=await hash(pass);
+    if(db.users.some(function(u){return u.email===email;})){throw new Error("That email already has an account. Log in instead.");}
+    db.users.push({name:name,email:email,pass:h,created:nowStr(),demo:false}); saveDb(); setSess(email); return "ok";
+  },
+  login:async function(email,pass){
+    var h=await hash(pass),u=db.users.find(function(x){return x.email===email;});
+    if(!u||u.pass!==h){throw new Error("Email or password is wrong.");}
+    setSess(email);
+  },
+  demo:async function(){var email="demo"+Math.floor(Math.random()*9000+1000)+"@demo.local"; db.users.push({name:"Demo Member",email:email,pass:"-",created:nowStr(),demo:true}); saveDb(); setSess(email);},
+  logout:async function(){setSess(null);},
+  dispatch:async function(bot,input,result){
+    db.logs.unshift({t:nowStr(),user:S.user.email,bot:bot,input:String(input).slice(0,200),result:String(result).slice(0,400),status:"done"});
+    if(db.logs.length>300){db.logs.length=300;} saveDb(); return null;
+  },
+  waitResult:async function(){return "This bot needs the cloud setup and the worker. See SETUP.md.";},
+  myLogs:async function(){return db.logs.filter(function(l){return l.user===S.user.email;}).slice(0,30);},
+  allLogs:async function(){return db.logs.slice(0,60);},
+  members:async function(){return db.users.map(function(u){return {id:u.email,name:u.name,email:u.email,demo:u.demo};});},
+  removeMember:async function(id){db.users=db.users.filter(function(x){return x.email!==id;}); if(getSess()===id){setSess(null);} saveDb();},
+  clearMine:async function(){db.logs=db.logs.filter(function(l){return l.user!==S.user.email;}); saveDb();},
+  clearAll:async function(){db.logs=[]; saveDb();},
+  getMaint:async function(){return !!db.maintenance;},
+  setMaint:async function(v){db.maintenance=v; saveDb();},
+  getConfig:async function(){return db.config||null;},
+  setConfig:async function(c){db.config=c; saveDb();},
+  isOwner:async function(){return ownerOn();}
+};
+
+/* ---------------- cloud backend (Supabase) ---------------- */
+function nl(r){return {t:new Date(r.created_at).toLocaleString(),user:(r.profiles&&r.profiles.name)||"member",bot:r.bot,input:(r.input&&r.input.text)||"",status:r.status};}
+function chk(r){if(r.error){throw new Error(r.error.message);} return r.data;}
+var CB={
+  prof:null,
+  init:async function(){
+    var s=chk(await sb.auth.getSession()); var ses=s&&s.session;
+    if(!ses){this.prof=null; return null;}
+    var p=await sb.from("profiles").select("name,is_owner").eq("id",ses.user.id).maybeSingle();
+    this.prof=p.data||null;
+    return {id:ses.user.id,name:(this.prof&&this.prof.name)||ses.user.email||"Guest",email:ses.user.email||"",demo:!!ses.user.is_anonymous};
+  },
+  stats:async function(){var d=chk(await sb.rpc("public_stats")); return {members:(d&&d.members)||0,dispatches:(d&&d.dispatches)||0};},
+  signup:async function(name,email,pass){
+    var d=chk(await sb.auth.signUp({email:email,password:pass,options:{data:{name:name}}}));
+    return (d&&d.session)?"ok":"Check your email to confirm your account, then log in.";
+  },
+  login:async function(email,pass){chk(await sb.auth.signInWithPassword({email:email,password:pass}));},
+  demo:async function(){chk(await sb.auth.signInAnonymously());},
+  logout:async function(){await sb.auth.signOut();},
+  dispatch:async function(bot,input,result,pending){
+    var d=chk(await sb.from("dispatches").insert({user_id:S.user.id,bot:bot,input:{text:String(input).slice(0,500)},result:String(result).slice(0,2000),status:pending?"pending":"done"}).select("id").single());
+    return d.id;
+  },
+  waitResult:async function(id){
+    for(var i=0;i<10;i++){
+      await new Promise(function(r){setTimeout(r,2000);});
+      var d=chk(await sb.from("dispatches").select("status,result").eq("id",id).single());
+      if(d.status!=="pending"){return d.result;}
+    }
+    return "Still queued. The worker may be offline. The result will appear in your history when it runs.";
+  },
+  myLogs:async function(){return chk(await sb.from("dispatches").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(30)).map(nl);},
+  allLogs:async function(){return chk(await sb.from("dispatches").select("*, profiles(name)").order("created_at",{ascending:false}).limit(60)).map(nl);},
+  members:async function(){return chk(await sb.from("profiles").select("id,name,is_owner").order("created_at",{ascending:false})).map(function(p){return {id:p.id,name:p.name,email:p.is_owner?"owner":"",demo:false};});},
+  removeMember:async function(id){chk(await sb.from("profiles").delete().eq("id",id));},
+  clearMine:async function(){chk(await sb.from("dispatches").delete().eq("user_id",S.user.id));},
+  clearAll:async function(){chk(await sb.from("dispatches").delete().gt("id",0));},
+  getMaint:async function(){var r=await sb.from("settings").select("value").eq("key","maintenance").maybeSingle(); return !!(r.data&&r.data.value==="on");},
+  setMaint:async function(v){chk(await sb.from("settings").upsert({key:"maintenance",value:v?"on":"off"}));},
+  getConfig:async function(){var r=await sb.from("settings").select("value").eq("key","site_config").maybeSingle();if(r.data&&r.data.value){try{return JSON.parse(r.data.value);}catch(e){}}return null;},
+  setConfig:async function(c){chk(await sb.from("settings").upsert({key:"site_config",value:JSON.stringify(c)}));},
+  isOwner:async function(){return !!(this.prof&&this.prof.is_owner);}
+};
+var B=cloud?CB:LB;
+
+/* ---------------- tools ---------------- */
+var NS="(not saved)";
+function b64e(s){var by=new TextEncoder().encode(s),r="";by.forEach(function(x){r+=String.fromCharCode(x);});return btoa(r);}
+function b64d(s){var r=atob(s.trim()),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++){a[i]=r.charCodeAt(i);}return new TextDecoder().decode(a);}
+var TOOLS=[
+ {id:"lead",ic:"🎯",name:"Lead Scorer",desc:"Rate a sales lead from 0 to 100.",fields:[["name","Lead name","text"],["budget","Monthly budget (USD)","number"],["size","Company size (people)","number"],["urgency","Urgency","select:Low,Medium,High"]],
+  run:function(v){var b=Math.max(0,+v.budget||0),s=Math.max(0,+v.size||0),u={Low:5,Medium:15,High:30}[v.urgency]||5;var sc=Math.min(100,Math.round(Math.min(b/50,40)+Math.min(s/5,30)+u)),t=sc>=70?"Hot":sc>=40?"Warm":"Cold";return "Lead: "+(v.name||"Unnamed")+"\nScore: "+sc+"/100\nTier: "+t+"\nNext step: "+(t==="Hot"?"Call today":t==="Warm"?"Send a proposal this week":"Add to the newsletter");}},
+ {id:"route",ic:"🧭",name:"Task Router",desc:"Send a task to the right team queue.",fields:[["task","Task description","textarea"],["priority","Priority","select:Normal,Urgent"]],
+  run:function(v){var t=(v.task||"").toLowerCase(),q="Support";if(/invoice|payment|refund|billing|charge/.test(t)){q="Billing";}else if(/bug|error|crash|deploy|server|api|code/.test(t)){q="Engineering";}else if(/quote|price|demo|buy|trial|partnership/.test(t)){q="Sales";}return "Routed to: "+q+" queue\nPriority: "+v.priority+"\nSLA: "+(v.priority==="Urgent"?"1 hour":"1 business day");}},
+ {id:"telemetry",ic:"📈",name:"Event Logger",desc:"Record an event with a level and time.",fields:[["event","Event message","text"],["level","Level","select:info,warn,error"]],
+  run:function(v){return "Logged ["+v.level.toUpperCase()+"] at "+new Date().toISOString()+"\n"+(v.event||"(empty event)");}},
+ {id:"clean",ic:"🧹",name:"Text Cleaner",desc:"Trim spaces, remove duplicates, sort lines.",fields:[["text","Paste lines to clean","textarea"]],
+  run:function(v){var seen={},o=[];(v.text||"").split(/\r?\n/).map(function(x){return x.replace(/\s+/g," ").trim();}).forEach(function(x){if(x&&!seen[x.toLowerCase()]){seen[x.toLowerCase()]=1;o.push(x);}});o.sort(function(a,b){return a.localeCompare(b);});return o.length+" unique lines:\n"+o.join("\n");}},
+ {id:"password",ic:"🔑",name:"Password Maker",desc:"Strong random passwords, made on your device.",private:true,fields:[["len","Length (8 to 64)","number","16"],["kind","Characters","select:Letters + numbers + symbols,Letters + numbers,Numbers only"]],
+  run:function(v){var n=Math.min(64,Math.max(8,parseInt(v.len,10)||16)),set=v.kind==="Numbers only"?"0123456789":v.kind==="Letters + numbers"?"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789":"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+?",a=new Uint32Array(n),lim=Math.floor(4294967296/set.length)*set.length,r="";crypto.getRandomValues(a);for(var i=0;i<n;i++){var x=a[i];while(x>=lim){var t=new Uint32Array(1);crypto.getRandomValues(t);x=t[0];}r+=set[x%set.length];}return r;},
+  log:function(v,r){return ["Password, "+r.length+" characters","Generated (not saved)"];}},
+ {id:"json",ic:"🧾",name:"JSON Formatter",desc:"Check JSON and make it neat or small.",private:true,fields:[["text","Paste JSON","textarea"],["mode","Output","select:Pretty,Minified"]],
+  run:function(v){var o;try{o=JSON.parse(v.text);}catch(e){return "Not valid JSON: "+e.message;}return v.mode==="Minified"?JSON.stringify(o):JSON.stringify(o,null,2);}},
+ {id:"base64",ic:"🔐",name:"Base64",desc:"Encode text to Base64 or decode it back.",private:true,fields:[["text","Text","textarea"],["mode","Action","select:Encode,Decode"]],
+  run:function(v){try{return v.mode==="Decode"?b64d(v.text):b64e(v.text);}catch(e){return "Could not convert. Check that the input is valid Base64.";}}},
+ {id:"hash",ic:"🧬",name:"SHA-256 Hash",desc:"Get the SHA-256 fingerprint of any text.",private:true,fields:[["text","Text to hash","textarea"]],
+  run:async function(v){if(!(window.crypto&&crypto.subtle)){return "Hashing needs a secure (https) page.";}var d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v.text||""));return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");}},
+ {id:"count",ic:"📝",name:"Word Counter",desc:"Words, characters and reading time.",private:true,fields:[["text","Paste your text","textarea"]],
+  run:function(v){var t=v.text||"",w=(t.trim().match(/\S+/g)||[]).length,s=(t.match(/[.!?]+(\s|$)/g)||[]).length;return "Words: "+w+"\nCharacters: "+t.length+"\nSentences: "+s+"\nReading time: "+Math.max(w?1:0,Math.round(w/220))+" min";}},
+ {id:"picker",ic:"🎲",name:"Random Picker",desc:"Pick a winner from a list, one per line.",private:true,fields:[["text","One option per line","textarea"]],
+  run:function(v){var o=(v.text||"").split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);if(!o.length){return "Add at least one option.";}var a=new Uint32Array(1);crypto.getRandomValues(a);return "Winner: "+o[a[0]%o.length]+"\n(from "+o.length+" options)";}},
+ {id:"uptime",ic:"🌐",name:"Uptime Check",desc:"Is a website up? Checked from the cloud worker.",worker:true,fields:[["url","Website address (https://...)","text"]]},
+ {id:"notify",ic:"📣",name:"Telegram Alert",desc:"Send a message to the owner's Telegram.",worker:true,fields:[["message","Alert message","textarea"]]}
+];
+var ICONS={"lead": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M12 1v4M12 19v4M1 12h4M19 12h4\"/></svg>", "route": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"5\" height=\"5\"/><rect x=\"15\" y=\"15\" width=\"5\" height=\"5\"/><path d=\"M6.5 9v3a3 3 0 003 3H15\"/><path d=\"M13 13l2 2-2 2\"/></svg>", "telemetry": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 3v18h18\"/><path d=\"M7 15l4-5 3 3 5-7\"/><circle cx=\"19\" cy=\"6\" r=\"1.2\" fill=\"currentColor\"/></svg>", "clean": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16l-6 8v6l-4-2v-4z\"/></svg>", "password": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M16 7l3 3M14 9l2 2\"/></svg>", "json": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 4C7 4 6 5 6 7v2c0 1.5-1 2.5-3 3 2 .5 3 1.500 3 3v2c0 2 1 3 3 3\"/><path d=\"M15 4c2 0 3 1 3 3v2c0 1.500 1 2.500 3 3-2 .5-3 1.500-3 3v2c0 2-1 3-3 3\"/></svg>", "base64": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", "hash": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 4L7 20M17 4l-2 16M4 9h17M3 15h17\"/></svg>", "count": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>", "picker": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"1.100\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"9\" r=\"1.100\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"1.100\" fill=\"currentColor\"/><circle cx=\"9\" cy=\"15\" r=\"1.100\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"15\" r=\"1.100\" fill=\"currentColor\"/></svg>", "uptime": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/></svg>", "notify": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 3L3 11l7 3 3 7z\"/><path d=\"M10 14L21 3\"/></svg>"};
+var T={};TOOLS.forEach(function(t){T[t.id]=t;});
+var cur=null;
+
+function drawGrid(){
+  var g=$("toolGrid");g.textContent="";
+  TOOLS.forEach(function(t){
+    if(SITE&&SITE.hiddenTools.indexOf(t.id)>-1){return;}
+    var b=document.createElement("button");b.type="button";b.className="card tool";
+    var ic=document.createElement("span");ic.className="icb";ic.innerHTML=ICONS[t.id]||"";b.appendChild(ic);
+    var h=document.createElement("h3");h.textContent=t.name;b.appendChild(h);
+    var p=document.createElement("p");p.textContent=t.desc;b.appendChild(p);
+    if(t.worker){var g2=document.createElement("span");g2.className="tg";g2.textContent=cloud?"worker":"worker · cloud only";b.appendChild(g2);}
+    b.addEventListener("click",function(){openTool(t.id);});
+    g.appendChild(b);
+  });
+}
+function openTool(id){
+  cur=T[id];$("toolTitle").innerHTML='<span class="icb sm">'+(ICONS[cur.id]||"")+"</span>";$("toolTitle").appendChild(document.createTextNode(" "+cur.name));$("toolDesc").textContent=cur.desc;
+  var w=$("toolFields");w.textContent="";
+  cur.fields.forEach(function(f){
+    var lab=document.createElement("label");lab.setAttribute("for","f_"+f[0]);lab.textContent=f[1];w.appendChild(lab);
+    var el;
+    if(f[2]==="textarea"){el=document.createElement("textarea");}
+    else if(f[2].indexOf("select:")===0){el=document.createElement("select");f[2].slice(7).split(",").forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;el.appendChild(op);});}
+    else{el=document.createElement("input");el.type=f[2];if(f[3]){el.value=f[3];}if(f[2]==="number"){el.inputMode="numeric";}}
+    el.id="f_"+f[0];w.appendChild(el);
+  });
+  $("toolOut").textContent="Result appears here.";
+  $("copyBtn").classList.toggle("hidden",!!cur.worker);
+  $("runBtn").textContent=cur.id==="password"?"Generate":"Run";
+  openD("toolDlg");
+}
+function out(t){$("toolOut").textContent=t;}
+async function runTool(e){
+  e.preventDefault();
+  var t=cur,v={},first="";
+  t.fields.forEach(function(f){v[f[0]]=$("f_"+f[0]).value;if(!first){first=v[f[0]];}});
+  var btn=$("runBtn");btn.disabled=true;
+  try{
+    if(t.worker){
+      if(!cloud){out("This tool needs the cloud setup and the worker.");return;}
+      if(!S.user){closeD("toolDlg");openAuth("login");return;}
+      if(S.maint&&!S.owner){out("Maintenance mode is on. Try again later.");return;}
+      if(!first.trim()){out("Enter a value first.");return;}
+      out("Queued. Waiting for the worker...");
+      var id=await B.dispatch(t.id,first,"",true);
+      out(await B.waitResult(id));
+    }else{
+      var r=await t.run(v);out(r);
+      if(S.user&&!(S.maint&&!S.owner)){
+        var lg=t.log?t.log(v,r):(t.private?[NS,"Done "+NS]:[first,r]);
+        try{await B.dispatch(t.id,lg[0],lg[1],false);}catch(x){}
+      }
+    }
+  }catch(err){out("Could not run: "+errText(err));}
+  finally{btn.disabled=false;}
+  await refresh();
+}
+async function copyOut(){
+  var tx=$("toolOut").textContent;
+  try{await navigator.clipboard.writeText(tx);toast("Copied");}
+  catch(e){var r=document.createRange();r.selectNodeContents($("toolOut"));var s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selected. Long-press to copy.");}
+}
+
+/* ---------------- views and rendering ---------------- */
+var VIEWS=["home","tools","nasa","history","owner"];
+function go(v){
+  VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v);});
+  document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===v);});
+  window.scrollTo(0,0);
+  if(typeof nasaShown==="function"){nasaShown(v==="nasa");}
+}
+function li(parent,parts){var l=document.createElement("li");parts.forEach(function(p){if(p.b){var b=document.createElement("b");b.textContent=p.b;l.appendChild(b);}else{l.appendChild(document.createTextNode(p.t));}});parent.appendChild(l);return l;}
+function entry(parent,l,showUser){
+  var li2=document.createElement("li"),h=document.createElement("div");h.className="h";
+  var b=document.createElement("b");b.textContent=(T[l.bot]?T[l.bot].name:l.bot);h.appendChild(b);
+  var st=document.createElement("span");var s=l.status||"done";st.className="st "+s;st.textContent=s==="pending"?"queued":s;h.appendChild(st);li2.appendChild(h);
+  var m=document.createElement("div");m.className="m";m.textContent=(showUser?l.user+" · ":"")+l.t+(l.input?" · "+l.input:"");li2.appendChild(m);
+  parent.appendChild(li2);
+}
+function render(){
+  var u=S.user;
+  $("statMembers").textContent=S.nMembers;$("statDispatches").textContent=S.nDispatch;
+  $("statStatus").textContent=S.maint?"Paused":"Online";
+  $("maintBar").classList.toggle("hidden",!S.maint);
+  $("acctTxt").textContent=u?u.name.split(" ")[0]:"Sign in";$("acctDot").className=u?"on":"";
+  $("homeAuthBtn").classList.toggle("hidden",!!u);
+  var pend=S.mine.filter(function(l){return l.status==="pending";}),pb=$("pendBox");pb.textContent="";
+  var pp=document.createElement("p");pp.className="sub";pp.style.margin="0";
+  pp.textContent=!u?"Log in to see your queued worker jobs.":pend.length?pend.length+" job"+(pend.length>1?"s are":" is")+" waiting for the worker. They finish when the worker next runs.":"Nothing waiting. All your jobs are done.";
+  pb.appendChild(pp);
+  $("histSub").textContent=u?"Your last runs. Private tools are never saved with their contents.":"Log in to keep a history of what you run.";
+  var my=$("myLog");my.textContent="";
+  if(!u||!S.mine.length){li(my,[{t:u?"No runs yet. Try a tool.":"Log in to see your history."}]);}else{S.mine.forEach(function(l){entry(my,l,false);});}
+  var on=S.owner&&(cloud||ownerOn());
+  $("ownerGate").classList.toggle("hidden",on);$("ownerMain").classList.toggle("hidden",!on);
+  $("maintBtn").textContent=S.maint?"Turn off":"Turn on";
+  $("logoutOwnerBtn").classList.toggle("hidden",cloud);$("changePassRow").classList.toggle("hidden",cloud);
+  if(on){
+    var ml=$("memberList");ml.textContent="";
+    if(!S.members.length){li(ml,[{t:"No members yet."}]);}
+    S.members.forEach(function(m){
+      var l=document.createElement("li");l.className="row";
+      var sp=document.createElement("span");sp.textContent=m.name+(m.email?" · "+m.email:"")+(m.demo?" (demo)":"");l.appendChild(sp);
+      var bt=document.createElement("button");bt.className="btn o sm";bt.type="button";bt.textContent="Remove";
+      bt.addEventListener("click",async function(){try{await B.removeMember(m.id);await refresh();}catch(e){toast(errText(e));}});
+      l.appendChild(bt);ml.appendChild(l);
+    });
+    var al=$("allLog");al.textContent="";
+    if(!S.all.length){li(al,[{t:"No activity yet."}]);}
+    S.all.forEach(function(l){entry(al,l,true);});
+  }
+  teleRender();
+  $("modeNote").textContent=cloud?"Accounts and history are stored in the cloud.":"Local demo mode: data stays in this browser only.";
+}
+async function refresh(){
+  try{
+    S.user=await B.init();
+    var st=await B.stats();S.nMembers=st.members;S.nDispatch=st.dispatches;
+    S.maint=await B.getMaint();
+    try{var rc=await B.getConfig();if(rc){var nc=normCfg(rc);if(JSON.stringify(nc)!==JSON.stringify(SITE)){SITE=nc;cacheCfg(SITE);applySite(SITE);fillCust(SITE);}}}catch(e){}
+    S.owner=S.user?await B.isOwner():false;
+    S.mine=S.user?await B.myLogs():[];
+    if(S.owner&&(cloud||ownerOn())){S.all=await B.allLogs();S.members=await B.members();}
+  }catch(e){
+    if(cloud&&/DataCloneError|could not be cloned|postMessage/i.test(String(e&&(e.message||e)))){
+      /* The cloud client cannot run inside this viewer (e.g. a file preview). Use local demo mode instead of showing an error. */
+      cloud=false;B=LB;S.user=null;S.mine=[];S.all=[];S.members=[];
+      drawGrid();
+      return refresh();
+    }
+    toast(errText(e));
+  }
+  render();
+}
+
+/* ---------------- dialogs and auth ---------------- */
+function openD(id){var d=$(id);if(d.open){return;}if(d.showModal){d.showModal();}else{d.setAttribute("open","");}}
+function closeD(id){var d=$(id);if(d.close){d.close();}else{d.removeAttribute("open");}}
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){closeD(b.getAttribute("data-close"));});});
+var mode="login";
+function setMode(m){
+  mode=m;$("nameWrap").classList.toggle("hidden",m!=="signup");
+  $("authSubmit").textContent=m==="signup"?"Create account":"Log in";
+  $("tabLogin").className="btn sm "+(m==="login"?"y":"b");$("tabSignup").className="btn sm "+(m==="signup"?"y":"b");
+  $("authMsg").textContent="";$("authMsg").className="msg";
+  $("aPass").setAttribute("autocomplete",m==="signup"?"new-password":"current-password");
+}
+function openAuth(m){setMode(m);openD("authDlg");}
+function authMsg(t,ok){$("authMsg").textContent=t;$("authMsg").className="msg "+(ok?"ok":"bad");}
+async function doAuth(e){
+  e.preventDefault();
+  var email=$("aEmail").value.trim().toLowerCase(),pass=$("aPass").value,name=$("aName").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){return authMsg("Enter a valid email address.");}
+  if(pass.length<6){return authMsg("Password needs at least 6 characters.");}
+  if(mode==="signup"&&!name){return authMsg("Enter your name.");}
+  try{
+    if(mode==="signup"){var m=await B.signup(name,email,pass);if(m!=="ok"){return authMsg(m,true);}}
+    else{await B.login(email,pass);}
+    $("authForm").reset();closeD("authDlg");await refresh();toast("Welcome, "+(S.user?S.user.name.split(" ")[0]:""));
+  }catch(err){authMsg(errText(err));}
+}
+async function demo(){try{await B.demo();closeD("authDlg");await refresh();toast("Demo member started");}catch(e){authMsg("Demo could not start: "+errText(e));}}
+function acct(){
+  if(!S.user){openAuth("login");return;}
+  $("acctName").textContent=S.user.name;
+  $("acctInfo").textContent=(S.user.demo?"Demo member. ":"")+(S.user.email||"")+(S.owner?" · Owner":"");
+  openD("acctDlg");
+}
+var ownerMode="enter";
+function openOwner(m){
+  ownerMode=m||(db.ownerHash?"enter":"create");
+  $("ownerTitle").textContent=ownerMode==="create"?"Create owner passcode":ownerMode==="change"?"Change owner passcode":"Owner access";
+  $("oLabel").textContent=ownerMode==="enter"?"Owner passcode":"New passcode (6+ characters)";
+  $("oPass").value="";$("ownerMsg").textContent="";$("ownerMsg").className="msg";openD("ownerDlg");
+}
+async function doOwner(e){
+  e.preventDefault();
+  var p=$("oPass").value,m=$("ownerMsg");
+  if(p.length<6){m.textContent="Passcode needs at least 6 characters.";m.className="msg bad";return;}
+  var h=await hash("owner:"+p);
+  if(ownerMode==="enter"){if(h!==db.ownerHash){m.textContent="Wrong passcode.";m.className="msg bad";return;}}
+  else{db.ownerHash=h;saveDb();}
+  setOwner(true);closeD("ownerDlg");await refresh();
+}
+function ownerClick(){
+  if(cloud){
+    if(!S.user){openAuth("login");return;}
+    if(!S.owner){toast("This account is not the owner.");}
+  }else if(!ownerOn()){openOwner();}
+}
+
+/* wiring */
+function on(id,ev,fn){$(id).addEventListener(ev,fn);}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-go");go(v);if(v==="owner"&&!(S.owner&&(cloud||ownerOn()))){ownerClick();}});});
+on("brandLink","click",function(e){e.preventDefault();go("home");});
+on("toolForm","submit",runTool);on("copyBtn","click",copyOut);
+on("authForm","submit",doAuth);on("ownerForm","submit",doOwner);
+on("tabLogin","click",function(){setMode("login");});on("tabSignup","click",function(){setMode("signup");});
+on("demoBtn","click",demo);
+on("acctBtn","click",acct);on("homeAuthBtn","click",function(){openAuth("signup");});
+on("logoutBtn","click",async function(){await B.logout();S.owner=false;setOwner(false);closeD("acctDlg");await refresh();toast("Logged out");});
+on("guideBtn","click",function(){closeD("acctDlg");openD("guideDlg");});
+on("ownerGateBtn","click",ownerClick);
+on("logoutOwnerBtn","click",async function(){setOwner(false);await refresh();});
+on("maintBtn","click",async function(){try{await B.setMaint(!S.maint);await refresh();}catch(e){toast(errText(e));}});
+on("clearAllBtn","click",async function(){try{await B.clearAll();await refresh();}catch(e){toast(errText(e));}});
+on("clearMineBtn","click",async function(){try{await B.clearMine();await refresh();}catch(e){toast(errText(e));}});
+on("refreshBtn","click",async function(){await refresh();toast("Refreshed");});
+on("changePassBtn","click",function(){openOwner("change");});
+on("exportBtn","click",function(){var o=$("exportOut");o.style.display="block";o.textContent=JSON.stringify({mode:cloud?"cloud":"local",members:S.members,logs:S.all,maintenance:S.maint},null,2);});
+
+function pad(n){return (n<10?"0":"")+n;}
+var T0=Date.now();
+function tick(){
+  var d=new Date(),e=Math.floor((Date.now()-T0)/1000);
+  $("clk").textContent="UTC "+pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())+":"+pad(d.getUTCSeconds());
+  $("tMet").textContent=pad(Math.floor(e/3600))+":"+pad(Math.floor(e%3600/60))+":"+pad(e%60);
+  $("gMet").style.width=(e%60)/60*100+"%";
+}
+function teleRender(){
+  var q=S.mine.filter(function(l){return l.status==="pending";}).length;
+  $("tLink").textContent=cloud?"Cloud · nominal":"Local mode";
+  $("gLink").style.width=cloud?"100%":"40%";$("gLink").className=cloud?"":"warn";
+  $("tQueue").textContent=q+(q?" pending":" clear");
+  $("gQueue").style.width=Math.min(100,q*25)+"%";$("gQueue").className=q?"warn":"";
+}
+setInterval(tick,1000);tick();
+setInterval(function(){if(S.user&&S.mine.some(function(l){return l.status==="pending";})&&!document.hidden){refresh();}},8000);
+/* ---------------- NASA tab ---------------- */
+var NASA_HOST=/(^|\.)nasa\.gov$/i;
+function safeUrl(u,nasaOnly){try{var x=new URL(String(u).replace(/^http:\/\//i,"https://"));if(x.protocol!=="https:"){return "";}if(nasaOnly&&!NASA_HOST.test(x.hostname)){return "";}return x.href;}catch(e){return "";}}
+function nKey(){var k="";try{k=localStorage.getItem("ut_nasa_key")||"";}catch(e){}return k||"DEMO_KEY";}
+function setMsg(id,t,bad){var m=$(id);m.textContent=t||"";m.className="msg"+(bad?" bad":"");}
+async function jget(url){
+  var ac=new AbortController(),tm=setTimeout(function(){ac.abort();},15000),r;
+  try{r=await fetch(url,{signal:ac.signal});}
+  catch(e){throw new Error(e&&e.name==="AbortError"?"NASA took too long to answer.":"Could not reach NASA. Check your connection.");}
+  finally{clearTimeout(tm);}
+  if(r.status===429||r.status===403){throw new Error("NASA rate limit reached. Add your own free key above, or try again later.");}
+  if(!r.ok){throw new Error("NASA returned an error ("+r.status+").");}
+  return r.json();
+}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls){e.className=cls;}if(txt!==undefined){e.textContent=txt;}return e;}
+function kv(box,rows){box.textContent="";rows.forEach(function(r){var d=mk("div","kvi");d.appendChild(mk("small","",r[0]));d.appendChild(mk("b","",r[1]));box.appendChild(d);});}
+function fmt(n,d){return isFinite(n)?Number(n).toLocaleString("en-US",{maximumFractionDigits:d===undefined?0:d}):"--";}
+function isoDay(d){return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());}
+function reduced(){return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function fitCanvas(c){var pw=c.parentNode.clientWidth,w=pw>80?Math.min(pw-40,360):300,dpr=Math.min(window.devicePixelRatio||1,2),h=c.classList.contains("map")?w/2:w;c.style.width=w+"px";c.style.height=h+"px";c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return {w:w,h:h,x:x};}
+
+/* --- settings --- */
+$("nKey").value=(function(){try{return localStorage.getItem("ut_nasa_key")||"";}catch(e){return "";}})();
+on("nKeySave","click",function(){var v=$("nKey").value.trim();if(v&&!/^[A-Za-z0-9_-]{8,80}$/.test(v)){toast("That key looks wrong.");return;}try{if(v){localStorage.setItem("ut_nasa_key",v);}else{localStorage.removeItem("ut_nasa_key");}}catch(e){}toast(v?"Key saved":"Using DEMO_KEY");});
+
+/* --- asteroid radar + statistics --- */
+var NEO={list:[],t0:0,span:7*864e5,sel:-1,drawn:null};
+function parseNeo(d){
+  var all=[];
+  Object.keys(d.near_earth_objects||{}).forEach(function(day){
+    (d.near_earth_objects[day]||[]).forEach(function(o){
+      var c=o.close_approach_data&&o.close_approach_data[0];if(!c){return;}
+      var km=+(c.miss_distance&&c.miss_distance.kilometers),ld=+(c.miss_distance&&c.miss_distance.lunar);if(!isFinite(ld)){ld=km/384400;}
+      var t=+c.epoch_date_close_approach;if(!isFinite(t)){t=Date.parse(c.close_approach_date+"T00:00:00Z");}
+      var dm=o.estimated_diameter&&o.estimated_diameter.meters;
+      all.push({name:String(o.name||"Unknown").replace(/[()]/g,"").trim(),haz:!!o.is_potentially_hazardous_asteroid,dia:dm?+dm.estimated_diameter_max:NaN,km:km,ld:ld,kph:+(c.relative_velocity&&c.relative_velocity.kilometers_per_hour),t:t,when:c.close_approach_date_full||c.close_approach_date||"",day:day,url:safeUrl(o.nasa_jpl_url,true)});
+    });
+  });
+  return all.filter(function(a){return isFinite(a.ld)&&isFinite(a.t);});
+}
+function rr(ld,R){var lo=Math.log10(.2),hi=Math.log10(200),f=(Math.log10(Math.max(ld,.01))-lo)/(hi-lo);return R*Math.min(1,Math.max(.05,f));}
+function drawRadar(ts){
+  var c=$("radar");if(!c){return;}
+  var g=fitCanvas(c),x=g.x,w=g.w,cx=w/2,cy=w/2,R=w/2-14;
+  x.clearRect(0,0,w,w);
+  var bg=x.createRadialGradient(cx,cy,0,cx,cy,R);bg.addColorStop(0,"rgba(18,60,48,.55)");bg.addColorStop(1,"rgba(3,12,16,.95)");
+  x.fillStyle=bg;x.beginPath();x.arc(cx,cy,R+6,0,7);x.fill();
+  x.strokeStyle="rgba(120,230,170,.35)";x.lineWidth=1;x.fillStyle="rgba(150,240,190,.7)";x.font="10px 'Share Tech Mono',monospace";
+  [[1,"1 LD"],[10,"10"],[100,"100"]].forEach(function(r){var rad=rr(r[0],R);x.beginPath();x.arc(cx,cy,rad,0,7);x.stroke();x.fillText(r[1],cx+4,cy-rad+11);});
+  x.beginPath();x.arc(cx,cy,R+6,0,7);x.stroke();
+  for(var i=0;i<12;i++){var a=i*Math.PI/6;x.beginPath();x.moveTo(cx+Math.cos(a)*R*.04,cy+Math.sin(a)*R*.04);x.lineTo(cx+Math.cos(a)*(R+6),cy+Math.sin(a)*(R+6));x.globalAlpha=i%3?0.25:0.5;x.stroke();x.globalAlpha=1;}
+  x.fillStyle="#2dd4bf";x.beginPath();x.arc(cx,cy,4,0,7);x.fill();
+  var still=reduced(),sw=still?-1:((ts||0)/5000%1)*Math.PI*2-Math.PI/2;
+  if(!still){for(var k=0;k<36;k++){var a0=sw-k*.025;x.strokeStyle="rgba(120,255,170,"+(0.22*(1-k/36)).toFixed(3)+")";x.lineWidth=R*.02+2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a0)*R,cy+Math.sin(a0)*R);x.stroke();}
+    x.strokeStyle="rgba(160,255,200,.9)";x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(sw)*R,cy+Math.sin(sw)*R);x.stroke();}
+  var pts=[];
+  NEO.list.forEach(function(o,i){
+    var ang=((o.t-NEO.t0)/NEO.span);ang=Math.min(1,Math.max(0,ang))*Math.PI*2-Math.PI/2;
+    var rad=rr(o.ld,R),px=cx+Math.cos(ang)*rad,py=cy+Math.sin(ang)*rad,sz=3+Math.min(5,Math.log10(Math.max(o.dia||1,1)+1)*1.6);
+    var alpha=1;if(!still){var diff=((sw-ang)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);alpha=Math.max(.3,1-diff/(Math.PI*2)*.9);}
+    x.globalAlpha=alpha;x.fillStyle=o.haz?"#ff5a40":"#5eead4";x.shadowColor=x.fillStyle;x.shadowBlur=8;x.beginPath();x.arc(px,py,sz,0,7);x.fill();x.shadowBlur=0;
+    if(i===NEO.sel){x.globalAlpha=1;x.strokeStyle="#fff";x.lineWidth=1.5;x.beginPath();x.arc(px,py,sz+4,0,7);x.stroke();}
+    x.globalAlpha=1;pts.push({x:px,y:py,i:i});
+  });
+  NEO.drawn=pts;
+}
+var raf=0;
+function radarLoop(ts){raf=0;if(!$("v-nasa").classList.contains("on")||document.hidden){return;}drawRadar(ts);if(!reduced()){raf=requestAnimationFrame(radarLoop);}}
+function radarStart(){if(!raf){raf=requestAnimationFrame(radarLoop);}}
+$("radar").addEventListener("click",function(e){
+  if(!NEO.drawn||!NEO.drawn.length){return;}
+  var r=this.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best=-1,bd=24;
+  NEO.drawn.forEach(function(p){var d=Math.hypot(p.x-mx,p.y-my);if(d<bd){bd=d;best=p.i;}});
+  if(best<0){return;}NEO.sel=best;showNeo(best);if(reduced()){drawRadar(0);}
+});
+function showNeo(i){
+  var o=NEO.list[i],box=$("neoSel");box.classList.remove("hidden");box.textContent="";
+  box.appendChild(mk("div","","Name: "+o.name+(o.haz?"   [POTENTIALLY HAZARDOUS]":"")));
+  box.appendChild(mk("div","","Closest approach: "+o.when));
+  box.appendChild(mk("div","","Miss distance: "+fmt(o.ld,2)+" LD ("+fmt(o.km)+" km)"));
+  box.appendChild(mk("div","","Speed: "+fmt(o.kph)+" km/h"));
+  box.appendChild(mk("div","","Max size: "+fmt(o.dia)+" m"));
+  if(o.url){var a=mk("a","","Open NASA JPL page");a.href=o.url;a.target="_blank";a.rel="noopener";box.appendChild(a);}
+}
+function neoStats(){
+  var L=NEO.list,box=$("neoStats");box.textContent="";
+  if(!L.length){box.appendChild(mk("p","sub","No near-Earth objects reported for this period."));return;}
+  var haz=L.filter(function(a){return a.haz;}).length,near=L.slice().sort(function(a,b){return a.ld-b.ld;})[0],fast=L.slice().sort(function(a,b){return b.kph-a.kph;})[0],big=L.slice().sort(function(a,b){return (b.dia||0)-(a.dia||0);})[0];
+  var avgK=L.reduce(function(s,a){return s+(a.kph||0);},0)/L.length,avgL=L.reduce(function(s,a){return s+a.ld;},0)/L.length;
+  var g=mk("div","kv");box.appendChild(g);
+  kv(g,[["Objects",fmt(L.length)],["Potentially hazardous",fmt(haz)+" ("+fmt(haz/L.length*100)+"%)"],["Closest pass",fmt(near.ld,2)+" LD"],["Fastest",fmt(fast.kph)+" km/h"],["Largest (max)",fmt(big.dia)+" m"],["Average speed",fmt(avgK)+" km/h"],["Average miss distance",fmt(avgL,1)+" LD"],["Window",isoDay(new Date(NEO.t0))+" to "+isoDay(new Date(NEO.t0+6*864e5))]]);
+  var days={};L.forEach(function(a){days[a.day]=(days[a.day]||0)+1;});
+  var keys=Object.keys(days).sort(),mx=Math.max.apply(null,keys.map(function(k){return days[k];}));
+  box.appendChild(mk("div","secH2","Objects per day"));
+  var bars=mk("div","bars");keys.forEach(function(k){var col=mk("div","bcol"),b=mk("i");b.style.height=Math.max(6,days[k]/mx*80)+"px";col.appendChild(mk("em","",String(days[k])));col.appendChild(b);col.appendChild(mk("small","",k.slice(5)));bars.appendChild(col);});box.appendChild(bars);
+  box.appendChild(mk("div","secH2","Closest five"));
+  var ul=mk("ul","log");L.slice().sort(function(a,b){return a.ld-b.ld;}).slice(0,5).forEach(function(a){var li2=mk("li");var h=mk("div","h");h.appendChild(mk("b","",a.name));h.appendChild(mk("span","st"+(a.haz?" failed":""),fmt(a.ld,2)+" LD"));li2.appendChild(h);li2.appendChild(mk("div","m",a.when+" · "+fmt(a.kph)+" km/h · "+fmt(a.dia)+" m"));ul.appendChild(li2);});box.appendChild(ul);
+}
+on("neoBtn","click",async function(){
+  var b=$("neoBtn");b.disabled=true;setMsg("neoMsg","Scanning...");
+  try{
+    var s=new Date(),e=new Date(s.getTime()+6*864e5),d=await jget("https://api.nasa.gov/neo/rest/v1/feed?start_date="+isoDay(s)+"&end_date="+isoDay(e)+"&api_key="+encodeURIComponent(nKey()));
+    NEO.t0=Date.UTC(s.getUTCFullYear(),s.getUTCMonth(),s.getUTCDate());NEO.list=parseNeo(d);NEO.sel=-1;$("neoSel").classList.add("hidden");
+    setMsg("neoMsg",NEO.list.length+" objects found. Tap a blip for details. Red = potentially hazardous.");neoStats();drawRadar(0);radarStart();
+  }catch(err){setMsg("neoMsg",err.message,true);}
+  finally{b.disabled=false;}
+});
+
+/* --- ISS tracker + sky radar --- */
+var ISS={timer:0,trail:[],n:0,minA:1e9,maxA:0,sumV:0,last:null,me:null};
+function drawMap(){
+  var c=$("issMap"),g=fitCanvas(c),x=g.x,w=g.w,h=g.h;
+  x.fillStyle="#050b1c";x.fillRect(0,0,w,h);x.strokeStyle="rgba(150,210,225,.22)";x.lineWidth=1;x.fillStyle="rgba(170,185,230,.7)";x.font="9px 'Share Tech Mono',monospace";
+  for(var lo=-180;lo<=180;lo+=30){var px=(lo+180)/360*w;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke();if(lo>-180&&lo<180&&lo%60===0){x.fillText(lo+"°",px+2,h-3);}}
+  for(var la=-90;la<=90;la+=30){var py=(90-la)/180*h;x.beginPath();x.moveTo(0,py);x.lineTo(w,py);x.stroke();if(la>-90&&la<90){x.fillText(la+"°",3,py-2);}}
+  x.strokeStyle="rgba(45,212,191,.5)";x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
+  var prev=null;ISS.trail.forEach(function(p,i){var px=(p.lon+180)/360*w,py=(90-p.lat)/180*h;if(prev&&Math.abs(px-prev.x)<w/2){x.strokeStyle="rgba(45,212,191,"+(0.2+0.8*i/ISS.trail.length).toFixed(2)+")";x.lineWidth=2;x.beginPath();x.moveTo(prev.x,prev.y);x.lineTo(px,py);x.stroke();}prev={x:px,y:py};});
+  if(ISS.last){var sx=(ISS.last.lon+180)/360*w,sy=(90-ISS.last.lat)/180*h;x.strokeStyle="rgba(244,114,182,.6)";x.lineWidth=1.5;x.beginPath();x.arc(sx,sy,11,0,7);x.stroke();x.fillStyle="#f472b6";x.shadowColor="#f472b6";x.shadowBlur=10;x.beginPath();x.arc(sx,sy,4.5,0,7);x.fill();x.shadowBlur=0;}
+  if(ISS.me){var mx=(ISS.me.lon+180)/360*w,my=(90-ISS.me.lat)/180*h;x.fillStyle="#5eead4";x.fillRect(mx-3,my-3,6,6);}
+}
+function look(me,s){
+  var R=6371,rad=Math.PI/180;
+  function ec(lat,lon,alt){var r=R+alt,cl=Math.cos(lat*rad);return [r*cl*Math.cos(lon*rad),r*cl*Math.sin(lon*rad),r*Math.sin(lat*rad)];}
+  var o=ec(me.lat,me.lon,0),t=ec(s.lat,s.lon,s.alt),dx=t[0]-o[0],dy=t[1]-o[1],dz=t[2]-o[2];
+  var sp=Math.sin(me.lat*rad),cp=Math.cos(me.lat*rad),sl=Math.sin(me.lon*rad),cl2=Math.cos(me.lon*rad);
+  var e=-sl*dx+cl2*dy,n=-sp*cl2*dx-sp*sl*dy+cp*dz,u=cp*cl2*dx+cp*sl*dy+sp*dz,rg=Math.sqrt(dx*dx+dy*dy+dz*dz);
+  return {range:rg,el:Math.asin(u/rg)/rad,az:((Math.atan2(e,n)/rad)+360)%360};
+}
+function dirName(a){return ["N","NE","E","SE","S","SW","W","NW"][Math.round(a/45)%8];}
+function drawSky(L){
+  var c=$("sky"),g=fitCanvas(c),x=g.x,w=g.w,cx=w/2,cy=w/2,R=w/2-18;
+  x.clearRect(0,0,w,w);var bg=x.createRadialGradient(cx,cy,0,cx,cy,R);bg.addColorStop(0,"rgba(18,40,90,.6)");bg.addColorStop(1,"rgba(3,8,24,.95)");x.fillStyle=bg;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  x.strokeStyle="rgba(120,200,255,.4)";x.lineWidth=1;x.fillStyle="rgba(170,215,255,.8)";x.font="10px 'Share Tech Mono',monospace";
+  [0,30,60].forEach(function(el){var rad=R*(90-el)/90;x.beginPath();x.arc(cx,cy,rad,0,7);x.stroke();if(el){x.fillText(el+"°",cx+3,cy-rad+10);}});
+  x.beginPath();x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.stroke();
+  x.textAlign="center";x.fillText("N",cx,cy-R-5);x.fillText("S",cx,cy+R+13);x.fillText("E",cx+R+10,cy+4);x.fillText("W",cx-R-10,cy+4);x.textAlign="left";
+  if(L&&L.el>0){var rad2=R*(90-L.el)/90,a=(L.az-90)*Math.PI/180,px=cx+Math.cos(a)*rad2,py=cy+Math.sin(a)*rad2;x.fillStyle="#f472b6";x.shadowColor="#f472b6";x.shadowBlur=10;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.shadowBlur=0;}
+}
+function issRender(){
+  var s=ISS.last;if(!s){return;}
+  kv($("issKv"),[["Latitude",fmt(s.lat,2)+"°"],["Longitude",fmt(s.lon,2)+"°"],["Altitude",fmt(s.alt,1)+" km"],["Speed",fmt(s.vel)+" km/h"],["Sunlight",s.vis||"--"],["Updated",new Date(s.ts*1000).toISOString().slice(11,19)+" UTC"]]);
+  var osm=$("issOsm");osm.classList.remove("hidden");osm.href="https://www.openstreetmap.org/?mlat="+s.lat.toFixed(4)+"&mlon="+s.lon.toFixed(4)+"#map=4/"+s.lat.toFixed(3)+"/"+s.lon.toFixed(3);
+  kv($("issStats"),[["Samples this session",fmt(ISS.n)],["Altitude range",fmt(ISS.minA,1)+" to "+fmt(ISS.maxA,1)+" km"],["Average speed",fmt(ISS.sumV/ISS.n)+" km/h"],["Orbit time (approx.)","about 92 min"],["Orbits per day","about 15.5"]]);
+  drawMap();
+  if(ISS.me){var L=look(ISS.me,s);kv($("skyKv"),[["Range",fmt(L.range)+" km"],["Azimuth",fmt(L.az,1)+"° "+dirName(L.az)],["Elevation",fmt(L.el,1)+"°"],["Above horizon",L.el>0?"Yes, look up":"No"]]);drawSky(L);}
+}
+async function issFetch(){
+  try{
+    var d=await jget("https://api.wheretheiss.at/v1/satellites/25544");
+    if(!isFinite(+d.latitude)||!isFinite(+d.longitude)){throw new Error("Unexpected ISS data.");}
+    var s={lat:+d.latitude,lon:+d.longitude,alt:+d.altitude,vel:+d.velocity,vis:String(d.visibility||""),ts:+d.timestamp||Math.floor(Date.now()/1000)};
+    ISS.last=s;ISS.n++;ISS.minA=Math.min(ISS.minA,s.alt);ISS.maxA=Math.max(ISS.maxA,s.alt);ISS.sumV+=s.vel;ISS.trail.push({lat:s.lat,lon:s.lon});if(ISS.trail.length>120){ISS.trail.shift();}
+    setMsg("issMsg","");issRender();
+  }catch(err){setMsg("issMsg",err.message,true);}
+}
+function issStop(){if(ISS.timer){clearInterval(ISS.timer);ISS.timer=0;}$("issBtn").textContent="Start tracking";}
+on("issBtn","click",function(){
+  if(ISS.timer){issStop();return;}
+  $("issBtn").textContent="Stop tracking";setMsg("issMsg","Contacting the ISS feed...");issFetch();ISS.timer=setInterval(function(){if($("v-nasa").classList.contains("on")&&!document.hidden){issFetch();}},5000);
+});
+on("skyBtn","click",function(){
+  if(!navigator.geolocation){setMsg("issMsg","Location is not available on this device.",true);return;}
+  setMsg("issMsg","Asking for your location. It stays on your device.");
+  navigator.geolocation.getCurrentPosition(function(p){
+    ISS.me={lat:p.coords.latitude,lon:p.coords.longitude};$("sky").classList.remove("hidden");$("skyKv").classList.remove("hidden");setMsg("issMsg","Radar reading from your position (approximate).");
+    if(ISS.last){issRender();}else if(!ISS.timer){$("issBtn").click();}
+  },function(){setMsg("issMsg","Location permission was not given.",true);},{timeout:15000,maximumAge:300000});
+});
+
+/* --- APOD --- */
+(function(){var t=new Date(),mx=isoDay(t);$("apodDate").max=mx;$("apodDate").min="1995-06-16";$("apodDate").value=mx;})();
+on("apodBtn","click",async function(){
+  var b=$("apodBtn"),box=$("apodOut");b.disabled=true;setMsg("apodMsg","Loading...");
+  try{
+    var dt=$("apodDate").value,q="https://api.nasa.gov/planetary/apod?api_key="+encodeURIComponent(nKey())+(dt?"&date="+encodeURIComponent(dt):""),d=await jget(q);
+    box.textContent="";setMsg("apodMsg","");
+    box.appendChild(mk("h3","apt",String(d.title||"Untitled")));box.appendChild(mk("div","m",String(d.date||"")+(d.copyright?" · Credit: "+String(d.copyright).replace(/\s+/g," ").trim():"")));
+    var src=safeUrl(d.url,true);
+    if(d.media_type==="image"&&src){var im=mk("img","pic");im.src=src;im.alt=String(d.title||"NASA picture");im.loading="lazy";box.appendChild(im);}
+    else{var vl=safeUrl(d.url,false);if(vl){var a=mk("a","btn o sm","Open today's media");a.href=vl;a.target="_blank";a.rel="noopener";box.appendChild(a);}}
+    var ex=String(d.explanation||""),p=mk("p","apx",ex.length>420?ex.slice(0,420)+"...":ex);box.appendChild(p);
+    if(ex.length>420){var more=mk("button","btn b sm","Read more");more.type="button";more.addEventListener("click",function(){var open=more.getAttribute("data-o")==="1";p.textContent=open?ex.slice(0,420)+"...":ex;more.textContent=open?"Read more":"Show less";more.setAttribute("data-o",open?"0":"1");});box.appendChild(more);}
+    var hd=safeUrl(d.hdurl,true);if(hd){var h=mk("a","btn o sm","Full resolution");h.href=hd;h.target="_blank";h.rel="noopener";h.style.marginLeft=".5rem";box.appendChild(h);}
+  }catch(err){setMsg("apodMsg",err.message,true);}
+  finally{b.disabled=false;}
+});
+
+/* --- EPIC Earth --- */
+on("epicBtn","click",async function(){
+  var b=$("epicBtn"),box=$("epicOut");b.disabled=true;setMsg("epicMsg","Loading...");
+  try{
+    var d=await jget("https://epic.gsfc.nasa.gov/api/natural");
+    if(!Array.isArray(d)||!d.length){throw new Error("No Earth images available right now.");}
+    var it=d[d.length-1],m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(it.date||""));if(!m||!/^[A-Za-z0-9_]+$/.test(String(it.image||""))){throw new Error("Unexpected Earth data.");}
+    var u="https://epic.gsfc.nasa.gov/archive/natural/"+m[1]+"/"+m[2]+"/"+m[3]+"/jpg/"+it.image+".jpg";
+    box.textContent="";setMsg("epicMsg","");var im=mk("img","pic");im.src=u;im.alt="Earth from the DSCOVR satellite";box.appendChild(im);
+    box.appendChild(mk("div","m",String(it.date)+" UTC"));if(it.caption){box.appendChild(mk("p","apx",String(it.caption)));}
+    var cc=it.centroid_coordinates;if(cc&&isFinite(+cc.lat)&&isFinite(+cc.lon)){box.appendChild(mk("div","m","Center of the disc: "+fmt(+cc.lat,1)+"°, "+fmt(+cc.lon,1)+"°"));}
+  }catch(err){setMsg("epicMsg",err.message,true);}
+  finally{b.disabled=false;}
+});
+
+/* --- image library --- */
+on("imgForm","submit",async function(e){
+  e.preventDefault();var q=$("imgQ").value.trim();if(!q){setMsg("imgMsg","Type something to search.",true);return;}
+  var box=$("imgOut");box.textContent="";setMsg("imgMsg","Searching...");
+  try{
+    var d=await jget("https://images-api.nasa.gov/search?media_type=image&page_size=12&q="+encodeURIComponent(q)),items=(d.collection&&d.collection.items)||[],tot=d.collection&&d.collection.metadata&&d.collection.metadata.total_hits;
+    setMsg("imgMsg",items.length?fmt(tot||items.length)+" images found. Showing "+items.length+".":"No images found.");
+    items.forEach(function(it){
+      var meta=(it.data&&it.data[0])||{},lk=(it.links&&it.links[0])||{},u=safeUrl(lk.href,true);if(!u){return;}
+      var bt=mk("button","th");bt.type="button";var im=mk("img");im.src=u;im.alt=String(meta.title||"NASA image");im.loading="lazy";bt.appendChild(im);
+      bt.addEventListener("click",function(){
+        $("imgTitle").textContent=String(meta.title||"Untitled");var big=$("imgBig");big.src=u;big.alt=im.alt;
+        var ds=String(meta.description||"");$("imgDesc").textContent=ds.length>500?ds.slice(0,500)+"...":ds;
+        $("imgMeta").textContent=(meta.date_created?String(meta.date_created).slice(0,10):"")+(meta.center?" · "+String(meta.center):"")+(meta.nasa_id?" · "+String(meta.nasa_id):"");
+        var a=$("imgLink");if(meta.nasa_id&&/^[\w.~-]+$/.test(String(meta.nasa_id))){a.href="https://images.nasa.gov/details/"+encodeURIComponent(meta.nasa_id);a.classList.remove("hidden");}else{a.classList.add("hidden");}
+        openD("imgDlg");
+      });
+      box.appendChild(bt);
+    });
+  }catch(err){setMsg("imgMsg",err.message,true);}
+});
+
+/* --- missions + sources --- */
+(function(){
+  var M=[["Apollo 11","July 20, 1969","First crewed Moon landing."],["Voyager 1","Launched Sept 5, 1977","Entered interstellar space in 2012."],["Hubble Space Telescope","Launched Apr 24, 1990","Still returning deep-space images."],["International Space Station","Crew aboard since Nov 2, 2000","Continuously crewed for over 25 years."],["Curiosity rover","Landed Aug 2012","Exploring Gale Crater on Mars."],["Perseverance rover","Landed Feb 18, 2021","Collecting rock samples in Jezero Crater."],["James Webb Space Telescope","Launched Dec 25, 2021","Infrared observatory far beyond the Moon."],["Artemis I","Launched Nov 16, 2022","Uncrewed test flight around the Moon."]];
+  var ul=$("missions");M.forEach(function(m){var li2=mk("li"),h=mk("div","h");h.appendChild(mk("b","",m[0]));h.appendChild(mk("span","st",m[1]));li2.appendChild(h);li2.appendChild(mk("div","m",m[2]));ul.appendChild(li2);});
+  var L=[["NASA","https://www.nasa.gov/"],["Science","https://science.nasa.gov/"],["Eyes on the Solar System","https://eyes.nasa.gov/"],["Image library","https://images.nasa.gov/"],["Open APIs","https://api.nasa.gov/"],["JPL small bodies","https://ssd.jpl.nasa.gov/"]],bx=$("srcLinks");
+  L.forEach(function(l){var a=mk("a","chipl",l[0]);a.href=l[1];a.target="_blank";a.rel="noopener";bx.appendChild(a);});
+})();
+
+function nasaShown(on2){
+  if(on2){drawRadar(0);radarStart();if(ISS.last){drawMap();}else{drawMap();}}
+  else{issStop();}
+}
+window.addEventListener("resize",function(){if($("v-nasa").classList.contains("on")){drawRadar(0);if(ISS.last){issRender();}else{drawMap();}}});
+
+/* ---------------- site customizer ---------------- */
+var DEF={brand:"Ultra Tech",tagline:"Autonomous Systems",headline:"Tools that *do the work* for you",intro:"Twelve useful tools in one app. Generate passwords, check if a website is up, get Telegram alerts, format data and more.",banner:"",role:"Architect & Creator",creator:"Aurelius Marcus",founder:"Founder · Ultra Tech",wa:"",mail:"",accent:"aurora",hiddenTools:[],sig:true,tele:true,nasa:true};
+var PAL={aurora:["Aurora","#2dd4bf","#8b5cf6","#f472b6"],ocean:["Ocean","#38bdf8","#3b82f6","#fbbf24"],sunset:["Sunset","#fb923c","#e11d48","#facc15"],emerald:["Emerald","#34d399","#16a34a","#f5f5f4"],royal:["Royal","#fbbf24","#8b5cf6","#fef3c7"]};
+var SITE=normCfg(null),CFGKEY="ut_site_cfg";
+function str(v,d,n){return (typeof v==="string"?v:d).slice(0,n);}
+function normCfg(c){
+  c=(c&&typeof c==="object")?c:{};var o={};
+  o.brand=str(c.brand,DEF.brand,24).trim()||DEF.brand;o.tagline=str(c.tagline,DEF.tagline,40);o.headline=str(c.headline,DEF.headline,90).trim()||DEF.headline;o.intro=str(c.intro,DEF.intro,300);
+  o.banner=str(c.banner,"",120).trim();o.role=str(c.role,DEF.role,40);o.creator=str(c.creator,DEF.creator,40).trim()||DEF.creator;o.founder=str(c.founder,DEF.founder,50);
+  o.wa=str(c.wa,"",20).replace(/[^\d+]/g,"");o.mail=str(c.mail,"",80).trim();
+  o.accent=PAL[c.accent]?c.accent:"aurora";
+  o.hiddenTools=Array.isArray(c.hiddenTools)?c.hiddenTools.filter(function(i){return T[i];}):[];
+  o.sig=c.sig!==false;o.tele=c.tele!==false;o.nasa=c.nasa!==false;
+  return o;
+}
+function cacheCfg(c){try{localStorage.setItem(CFGKEY,JSON.stringify(c));}catch(e){}}
+function cachedCfg(){try{var r=localStorage.getItem(CFGKEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function setWordmark(name){
+  var b=$("wmB");b.textContent="";var w=name.trim().split(/\s+/),a,t;
+  if(w.length>1){a=w[0];t=w.slice(1).join("");}else{var h=Math.ceil(name.length/2);a=name.slice(0,h);t=name.slice(h);}
+  b.appendChild(document.createTextNode(a.toUpperCase()));var sp=document.createElement("span");sp.textContent=t.toUpperCase();b.appendChild(sp);
+}
+function setHeadline(txt){
+  var h=$("heroH");h.textContent="";txt.split("*").forEach(function(p,i){if(!p){return;}if(i%2){var s2=document.createElement("span");s2.textContent=p;h.appendChild(s2);}else{h.appendChild(document.createTextNode(p));}});
+}
+function applySite(c){
+  document.documentElement.setAttribute("data-accent",c.accent);
+  setWordmark(c.brand);$("wmS").textContent=c.tagline;$("wmS").classList.toggle("hidden",!c.tagline);
+  setHeadline(c.headline);$("heroP").textContent=c.intro;
+  var an=$("annc");an.textContent=c.banner;an.classList.toggle("hidden",!c.banner);
+  $("sigRole").textContent=c.role;$("sigName").textContent=c.creator;$("sigFounder").textContent=c.founder;
+  $("sigBox").classList.toggle("hidden",!c.sig);
+  $("teleH").classList.toggle("hidden",!c.tele);$("tele").classList.toggle("hidden",!c.tele);
+  var nb=document.querySelector('.nav [data-go="nasa"]');if(nb){nb.classList.toggle("hidden",!c.nasa);}
+  $("v-nasa").classList.toggle("hidden",!c.nasa);if(!c.nasa&&$("v-nasa").classList.contains("on")){go("home");}
+  $("heroH").setAttribute("data-k","MISSION CONTROL  /  "+c.brand.toUpperCase());$("whyH").textContent="Why "+c.brand;
+  $("footBrand").textContent=c.brand;$("footName").textContent=c.creator;
+  document.title=c.brand+" | "+(c.tagline||"Tools");
+  var row=$("contactRow");row.textContent="";
+  var dg=c.wa.replace(/\D/g,"");
+  if(dg.length>=7&&dg.length<=15){var a=document.createElement("a");a.className="btn y sm";a.textContent="WhatsApp";a.href="https://wa.me/"+dg;a.target="_blank";a.rel="noopener";row.appendChild(a);}
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.mail)){var m=document.createElement("a");m.className="btn b sm";m.textContent="Email";m.href="mailto:"+c.mail;row.appendChild(m);}
+  row.classList.toggle("hidden",!row.childNodes.length);
+  drawGrid();
+}
+/* form */
+function buildCustUi(){
+  var sw=$("swatches");sw.textContent="";
+  Object.keys(PAL).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="sw";b.setAttribute("data-acc",k);b.setAttribute("aria-pressed","false");
+    for(var i=1;i<4;i++){var d=document.createElement("i");d.style.background=PAL[k][i];b.appendChild(d);}b.appendChild(document.createTextNode(PAL[k][0]));
+    b.addEventListener("click",function(){document.querySelectorAll("#swatches .sw").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});liveCust();});sw.appendChild(b);});
+  var tt=$("toolToggles");tt.textContent="";
+  TOOLS.forEach(function(t){var l=document.createElement("label");l.className="ck";var c=document.createElement("input");c.type="checkbox";c.setAttribute("data-tool",t.id);c.checked=true;l.appendChild(c);l.appendChild(document.createTextNode(" "+t.name));tt.appendChild(l);});
+}
+function fillCust(c){
+  $("cBrand").value=c.brand;$("cTag").value=c.tagline;$("cHead").value=c.headline;$("cIntro").value=c.intro;$("cBanner").value=c.banner;$("cRole").value=c.role;$("cName").value=c.creator;$("cFounder").value=c.founder;$("cWa").value=c.wa;$("cMail").value=c.mail;
+  document.querySelectorAll("#swatches .sw").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-acc")===c.accent?"true":"false");});
+  document.querySelectorAll("#toolToggles input").forEach(function(x){x.checked=c.hiddenTools.indexOf(x.getAttribute("data-tool"))<0;});
+  $("cSig").checked=c.sig;$("cTele").checked=c.tele;$("cNasa").checked=c.nasa;
+}
+function readCust(){
+  var acc=document.querySelector('#swatches .sw[aria-pressed="true"]'),hid=[];
+  document.querySelectorAll("#toolToggles input").forEach(function(x){if(!x.checked){hid.push(x.getAttribute("data-tool"));}});
+  return normCfg({brand:$("cBrand").value,tagline:$("cTag").value,headline:$("cHead").value,intro:$("cIntro").value,banner:$("cBanner").value,role:$("cRole").value,creator:$("cName").value,founder:$("cFounder").value,wa:$("cWa").value,mail:$("cMail").value,accent:acc?acc.getAttribute("data-acc"):"aurora",hiddenTools:hid,sig:$("cSig").checked,tele:$("cTele").checked,nasa:$("cNasa").checked});
+}
+function liveCust(){applySite(readCust());setMsg("custMsg","Preview only. Tap Save and publish to keep it.");}
+buildCustUi();
+$("custPanel").addEventListener("input",liveCust);
+$("custPanel").addEventListener("change",function(e){if(e.target&&e.target.type==="checkbox"){liveCust();}});
+on("custSave","click",async function(){
+  var c=readCust();
+  try{await B.setConfig(c);SITE=c;cacheCfg(c);applySite(c);setMsg("custMsg","Saved. Visitors will see this.");toast("Site saved");}
+  catch(err){setMsg("custMsg","Could not save: "+errText(err),true);}
+});
+on("custReset","click",async function(){
+  var c=normCfg(null);fillCust(c);applySite(c);
+  try{await B.setConfig(c);SITE=c;cacheCfg(c);setMsg("custMsg","Reset to the default design.");}catch(err){setMsg("custMsg","Could not save: "+errText(err),true);}
+});
+async function loadSite(){
+  try{var rc=await B.getConfig();if(rc){SITE=normCfg(rc);cacheCfg(SITE);}}catch(e){}
+  applySite(SITE);fillCust(SITE);
+}
+SITE=normCfg(cachedCfg());applySite(SITE);fillCust(SITE);
+
+drawGrid();refresh();drawMap();
+})();
+</script>
+</body>
+</html>
